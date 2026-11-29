@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>كورس التأسيس | علمني شكراً</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#090d16;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;flex-direction:column;padding-bottom:80px}
+header{background:#111827;border-bottom:1px solid #1e293b;padding:14px 18px;text-align:center}
+.title{font-size:18px;font-weight:800;color:#10b981}
+main{max-width:480px;width:100%;margin:auto;padding:24px 16px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sq{background:#111827;border:1.5px solid #1e293b;border-radius:20px;padding:28px 14px;text-align:center;text-decoration:none;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:195px}
+.sq.primary{border-color:#10b981;background:linear-gradient(160deg,#064e3b 0%,#111827 85%)}
+.sq-ico{font-size:44px}
+.sq h2{font-size:16px;font-weight:800}
+.sq span{font-size:12px;color:#94a3b8}
+.sq.primary span{color:#6ee7b7;font-weight:bold}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111827;border-top:1px solid #1e293b;display:flex;padding:8px 0 10px}
+nav a{flex:1;text-align:center;text-decoration:none;color:#94a3b8;font-size:12px;font-weight:bold;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav a span{font-size:25px;line-height:1}
+</style>
+</head>
+<body>
+
+<header><div class="title">🎯 كورس التأسيس</div></header>
+
+<main>
+  <div class="grid">
+    <a href="lesson1.html" id="resumeBtn" class="sq primary">
+      <div class="sq-ico">🚀</div>
+      <h2>ابدأ التعلم</h2>
+      <span id="resumeTxt">الدرس 1</span>
+    </a>
+
+    <a href="roadmap.html" class="sq">
+      <div class="sq-ico">📚</div>
+      <h2>الفهرس</h2>
+      <span>30 درس + 5 امتحانات</span>
+    </a>
+  </div>
+</main>
+
+<nav>
+  <a href="../index.html"><span>🔙</span>رجوع للكورسات</a>
+</nav>
+
+<script>
+const done = JSON.parse(localStorage.getItem('js_completed_lessons') || '[]');
+const next = done.length ? Math.min(30, Math.max(...done) + 1) : 1;
+document.getElementById('resumeBtn').href = 'lesson' + next + '.html';
+document.getElementById('resumeTxt').innerText = next === 1 ? 'ابدأ من الدرس 1' : 'كمل الدرس ' + next;
+</script>
+</body>
+</html>
