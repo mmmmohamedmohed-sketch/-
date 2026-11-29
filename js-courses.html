@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>كورسات JavaScript | علمني شكراً</title>
+<title>قسم JavaScript | علمني شكراً</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0b111e;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between}
@@ -19,22 +19,55 @@ main{max-width:520px;width:100%;margin:auto;padding:25px 16px}
 .header-box h2{font-size:22px;color:#fff;margin-bottom:4px}
 .header-box p{font-size:13px;color:#9ca3af}
 
-.courses-list{display:flex;flex-direction:column;gap:14px}
+/* المربعين الأساسيين (الكورسات + الدعم) */
+.main-sections{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
 
-.course-card{border-radius:16px;padding:20px;text-decoration:none;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:transform 0.2s}
-.course-card:active{transform:scale(0.98)}
+.sec-box{background:#111827;border:2px solid #1f2937;border-radius:16px;padding:18px 12px;text-align:center;cursor:pointer;transition:all 0.25s ease;user-select:none}
+.sec-box:active{transform:scale(0.97)}
+.sec-box .icon{font-size:30px;margin-bottom:6px;display:block}
+.sec-box h3{font-size:15px;color:#fff;margin-bottom:3px}
+.sec-box span{font-size:11px;color:#9ca3af;display:block}
 
-/* الكورس المفتوح */
+/* حالة التفعيل للمربع المختار */
+.sec-box.active-courses{background:linear-gradient(145deg, #064e3b 0%, #111827 100%);border-color:#10b981;box-shadow:0 8px 20px rgba(16,185,129,0.12)}
+.sec-box.active-support{background:linear-gradient(145deg, #1e3a8a 0%, #111827 100%);border-color:#3b82f6;box-shadow:0 8px 20px rgba(59,130,246,0.12)}
+
+/* منطقة العرض المتغيرة */
+.panel{display:none;flex-direction:column;gap:12px;animation:fadeIn 0.3s ease}
+.panel.show{display:flex}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* كروت الكورسات والمقدمة */
+.item-card{border-radius:14px;padding:16px;text-decoration:none;display:flex;justify-content:space-between;align-items:center;gap:10px;transition:0.2s}
+.item-card:active{transform:scale(0.98)}
+
+.c-intro{background:linear-gradient(135deg, #1e293b 0%, #0f172a 100%);border:1.5px solid #38bdf8;color:#fff}
+.c-intro .badge{background:rgba(56,189,248,0.15);color:#38bdf8}
+
 .c-open{background:linear-gradient(135deg, #064e3b 0%, #111827 100%);border:1.5px solid #10b981;color:#fff}
 .c-open .badge{background:#10b981;color:#052e16}
 
-/* الكورسات القادمة */
-.c-locked{background:linear-gradient(135deg, #161f33 0%, #0f1626 100%);border:1.5px solid #1e293b;color:#cbd5e1;cursor:pointer}
-.c-locked .badge{background:#1e293b;color:#94a3b8}
+.c-locked{background:#111827;border:1.5px solid #1f2937;color:#9ca3af;cursor:pointer}
+.c-locked .badge{background:#1f2937;color:#6b7280}
 
-.c-info h3{font-size:17px;margin-bottom:4px}
-.c-info p{font-size:12px;color:#9ca3af}
-.badge{font-size:11px;font-weight:bold;padding:6px 12px;border-radius:20px;white-space:nowrap}
+.item-info h4{font-size:15px;margin-bottom:3px;color:#fff}
+.c-locked .item-info h4{color:#cbd5e1}
+.item-info p{font-size:12px;color:#9ca3af}
+.badge{font-size:11px;font-weight:bold;padding:5px 11px;border-radius:20px;white-space:nowrap}
+
+/* كروت الدعم والتواصل */
+.support-card{background:#111827;border:1.5px solid #1f2937;border-radius:14px;padding:15px 16px;text-decoration:none;color:#fff;display:flex;justify-content:space-between;align-items:center;transition:0.2s}
+.support-card:hover{border-color:#3b82f6;background:#162033}
+.sup-right{display:flex;align-items:center;gap:12px}
+.sup-icon{font-size:24px;background:#1f2937;width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.sup-text h4{font-size:14px;margin-bottom:2px}
+.sup-text p{font-size:11px;color:#9ca3af}
+.sup-btn{background:#2563eb;color:#fff;font-size:11px;font-weight:bold;padding:6px 12px;border-radius:20px}
+.sup-wa{background:#16a34a}
 
 footer{text-align:center;padding:16px;border-top:1px solid #1f2937;color:#6b7280;font-size:12px}
 footer span{color:#fbbf24;font-weight:bold}
@@ -43,49 +76,135 @@ footer span{color:#fbbf24;font-weight:bold}
 <body>
 
 <nav>
-  <div class="brand-title">⚡ مسار JavaScript</div>
+  <div class="brand-title">⚡ JavaScript</div>
   <a href="index.html" class="back-btn">➡️ الرئيسية</a>
 </nav>
 
 <main>
   <div class="header-box">
-    <h2>اختار المستوى المناسب ليك</h2>
-    <p>3 كورسات متدرجة من الصفر للاحتراف</p>
+    <h2>أهلاً بيك في قسم الجافا سكريبت</h2>
+    <p>اختار القسم اللي محتاجه دلوقتي</p>
   </div>
 
-  <div class="courses-list">
+  <!-- المربعين الأساسيين -->
+  <div class="main-sections">
+    <div class="sec-box active-courses" id="btnCourses" onclick="switchTab('courses')">
+      <span class="icon">📚</span>
+      <h3>الكورسات</h3>
+      <span>المقدمة + 3 كورسات</span>
+    </div>
+
+    <div class="sec-box" id="btnSupport" onclick="switchTab('support')">
+      <span class="icon">💬</span>
+      <h3>الدعم والتواصل</h3>
+      <span>تواصل مع المطور</span>
+    </div>
+  </div>
+
+  <!-- 1. قائمة الكورسات (الـ 4 حاجات) -->
+  <div class="panel show" id="panelCourses">
+    <!-- مقدمة -->
+    <a href="js-intro.html" class="item-card c-intro">
+      <div class="item-info">
+        <h4>📖 مقدمة عن برمجة JavaScript</h4>
+        <p>يعني إيه برمجة وليه بنبدأ باللغة دي؟ (اقرأها الأول)</p>
+      </div>
+      <span class="badge">اقرأ ⬅️</span>
+    </a>
+
     <!-- الكورس 1 -->
-    <a href="js-basics-index.html" class="course-card c-open">
-      <div class="c-info">
-        <h3>1. الأساسيات (أول خطوة)</h3>
+    <a href="js-basics-index.html" class="item-card c-open">
+      <div class="item-info">
+        <h4>1. الأساسيات (أول خطوة)</h4>
         <p>30 درس تفاعلي + اختبارات من تحت الصفر</p>
       </div>
-      <span class="badge">ادخل ⬅️</span>
+      <span class="badge">ابدأ ⬅️</span>
     </a>
 
     <!-- الكورس 2 -->
-    <div class="course-card c-locked" onclick="alert('خلص الكورس الأول الأول، والتاني هينزل قريب جداً! 💪')">
-      <div class="c-info">
-        <h3>2. بناء المواقع والتطبيقات</h3>
+    <div class="item-card c-locked" onclick="alert('خلص الكورس الأول الأول يا بطل، والتاني هينزل قريب جداً! 💪')">
+      <div class="item-info">
+        <h4>2. بناء المواقع والتطبيقات</h4>
         <p>المستوى المتوسط • التحكم في الصفحات</p>
       </div>
       <span class="badge">قريباً ⏳</span>
     </div>
 
     <!-- الكورس 3 -->
-    <div class="course-card c-locked" onclick="alert('مستوى المحترفين بيتجهز حالياً! 🔥')">
-      <div class="c-info">
-        <h3>3. الاحتراف والمشاريع الكبيرة</h3>
+    <div class="item-card c-locked" onclick="alert('مستوى المحترفين بيتجهز حالياً! 🔥')">
+      <div class="item-info">
+        <h4>3. الاحتراف والمشاريع الكبيرة</h4>
         <p>مستوى المحترفين • APIs ومشاريع كاملة</p>
       </div>
       <span class="badge">قريباً ⏳</span>
     </div>
   </div>
+
+  <!-- 2. قائمة الدعم والتواصل -->
+  <div class="panel" id="panelSupport">
+    <!-- واتساب مباشر -->
+    <a href="https://wa.me" target="_blank" class="support-card">
+      <div class="sup-right">
+        <div class="sup-icon">📱</div>
+        <div class="sup-text">
+          <h4>واتساب المطور المباشر</h4>
+          <p>01013993224 — للدعم والاستفسارات</p>
+        </div>
+      </div>
+      <span class="sup-btn sup-wa">تواصل ⬅️</span>
+    </a>
+
+    <!-- قناة الواتساب -->
+    <a href="#" onclick="alert('حط رابط قناة الواتساب هنا')" class="support-card">
+      <div class="sup-right">
+        <div class="sup-icon">📢</div>
+        <div class="sup-text">
+          <h4>قناة الواتساب الرسمية</h4>
+          <p>تحديثات المنصة والدروس الجديدة</p>
+        </div>
+      </div>
+      <span class="sup-btn sup-wa">انضم ⬅️</span>
+    </a>
+
+    <!-- تليجرام -->
+    <a href="#" onclick="alert('حط رابط قناة التليجرام هنا')" class="support-card">
+      <div class="sup-right">
+        <div class="sup-icon">✈</div>
+        <div class="sup-text">
+          <h4>قناة التليجرام</h4>
+          <p>الملفات والملخصات البرمجية</p>
+        </div>
+      </div>
+      <span class="sup-btn">انضم ⬅️</span>
+    </a>
+  </div>
+
 </main>
 
 <footer>
   جميع الحقوق محفوظة © 2026 | تطوير: <span>العراب محمد عبدالمنعم</span>
 </footer>
+
+<script>
+function switchTab(tab) {
+  const btnCourses = document.getElementById('btnCourses');
+  const btnSupport = document.getElementById('btnSupport');
+  const panelCourses = document.getElementById('panelCourses');
+  const panelSupport = document.getElementById('panelSupport');
+
+  if (tab === 'courses') {
+    btnCourses.className = 'sec-box active-courses';
+    btnSupport.className = 'sec-box';
+    panelCourses.classList.add('show');
+    panelSupport.classList.remove('show');
+  } else {
+    btnSupport.className = 'sec-box active-support';
+    btnCourses.className = 'sec-box';
+    panelSupport.classList.add('show');
+    panelCourses.classList.remove('show');
+  }
+}
+</script>
 
 </body>
 </html>
