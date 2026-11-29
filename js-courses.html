@@ -8,31 +8,25 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#0b111e;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between}
 
-/* الشريط العلوي */
 nav{background:#111827;border-bottom:1px solid #1f2937;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
 .brand-title{font-size:17px;font-weight:bold;color:#fbbf24}
 .back-btn{background:#1f2937;color:#e5e7eb;text-decoration:none;padding:6px 14px;border-radius:10px;font-size:13px;font-weight:bold;border:1px solid #374151}
 
-/* المحتوى */
 main{max-width:520px;width:100%;margin:auto;padding:25px 16px}
 .header-box{text-align:center;margin-bottom:22px}
 .header-box h2{font-size:22px;color:#fff;margin-bottom:4px}
 .header-box p{font-size:13px;color:#9ca3af}
 
-/* المربعين الأساسيين (الكورسات + الدعم) */
 .main-sections{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
-
 .sec-box{background:#111827;border:2px solid #1f2937;border-radius:16px;padding:18px 12px;text-align:center;cursor:pointer;transition:all 0.25s ease;user-select:none}
 .sec-box:active{transform:scale(0.97)}
 .sec-box .icon{font-size:30px;margin-bottom:6px;display:block}
 .sec-box h3{font-size:15px;color:#fff;margin-bottom:3px}
 .sec-box span{font-size:11px;color:#9ca3af;display:block}
 
-/* حالة التفعيل للمربع المختار */
 .sec-box.active-courses{background:linear-gradient(145deg, #064e3b 0%, #111827 100%);border-color:#10b981;box-shadow:0 8px 20px rgba(16,185,129,0.12)}
 .sec-box.active-support{background:linear-gradient(145deg, #1e3a8a 0%, #111827 100%);border-color:#3b82f6;box-shadow:0 8px 20px rgba(59,130,246,0.12)}
 
-/* منطقة العرض المتغيرة */
 .panel{display:none;flex-direction:column;gap:12px;animation:fadeIn 0.3s ease}
 .panel.show{display:flex}
 
@@ -41,7 +35,6 @@ main{max-width:520px;width:100%;margin:auto;padding:25px 16px}
   to{opacity:1;transform:translateY(0)}
 }
 
-/* كروت الكورسات والمقدمة */
 .item-card{border-radius:14px;padding:16px;text-decoration:none;display:flex;justify-content:space-between;align-items:center;gap:10px;transition:0.2s}
 .item-card:active{transform:scale(0.98)}
 
@@ -52,14 +45,13 @@ main{max-width:520px;width:100%;margin:auto;padding:25px 16px}
 .c-open .badge{background:#10b981;color:#052e16}
 
 .c-locked{background:#111827;border:1.5px solid #1f2937;color:#9ca3af;cursor:pointer}
-.c-locked .badge{background:#1f2937;color:#6b7280}
+.c-locked .badge{background:rgba(245,158,11,0.12);color:#fbbf24;border:1px solid rgba(245,158,11,0.25)}
 
 .item-info h4{font-size:15px;margin-bottom:3px;color:#fff}
 .c-locked .item-info h4{color:#cbd5e1}
 .item-info p{font-size:12px;color:#9ca3af}
 .badge{font-size:11px;font-weight:bold;padding:5px 11px;border-radius:20px;white-space:nowrap}
 
-/* كروت الدعم والتواصل */
 .support-card{background:#111827;border:1.5px solid #1f2937;border-radius:14px;padding:15px 16px;text-decoration:none;color:#fff;display:flex;justify-content:space-between;align-items:center;transition:0.2s}
 .support-card:hover{border-color:#3b82f6;background:#162033}
 .sup-right{display:flex;align-items:center;gap:12px}
@@ -86,7 +78,6 @@ footer span{color:#fbbf24;font-weight:bold}
     <p>اختار القسم اللي محتاجه دلوقتي</p>
   </div>
 
-  <!-- المربعين الأساسيين -->
   <div class="main-sections">
     <div class="sec-box active-courses" id="btnCourses" onclick="switchTab('courses')">
       <span class="icon">📚</span>
@@ -101,7 +92,7 @@ footer span{color:#fbbf24;font-weight:bold}
     </div>
   </div>
 
-  <!-- 1. قائمة الكورسات (الـ 4 حاجات) -->
+  <!-- قائمة الكورسات -->
   <div class="panel show" id="panelCourses">
     <!-- مقدمة -->
     <a href="js-intro.html" class="item-card c-intro">
@@ -115,34 +106,33 @@ footer span{color:#fbbf24;font-weight:bold}
     <!-- الكورس 1 -->
     <a href="js-basics-index.html" class="item-card c-open">
       <div class="item-info">
-        <h4>1. الأساسيات (أول خطوة)</h4>
-        <p>30 درس تفاعلي + اختبارات من تحت الصفر</p>
+        <h4>1. كورس التأسيس (من تحت الصفر)</h4>
+        <p>30 درس تفاعلي + امتحانات • مجاني بالكامل</p>
       </div>
-      <span class="badge">ابدأ ⬅️</span>
+      <span class="badge">مجاني 🎁</span>
     </a>
 
     <!-- الكورس 2 -->
-    <div class="item-card c-locked" onclick="alert('خلص الكورس الأول الأول يا بطل، والتاني هينزل قريب جداً! 💪')">
+    <div class="item-card c-locked" onclick="alert('الكورس ده مدفوع وبيتجهز حالياً! خلص كورس التأسيس المجاني الأول 💪')">
       <div class="item-info">
-        <h4>2. بناء المواقع والتطبيقات</h4>
-        <p>المستوى المتوسط • التحكم في الصفحات</p>
+        <h4>2. كورس بناء المواقع والتطبيقات</h4>
+        <p>المستوى المتوسط • التحكم الكامل في الصفحات</p>
       </div>
-      <span class="badge">قريباً ⏳</span>
+      <span class="badge">مدفوع 🔒</span>
     </div>
 
     <!-- الكورس 3 -->
-    <div class="item-card c-locked" onclick="alert('مستوى المحترفين بيتجهز حالياً! 🔥')">
+    <div class="item-card c-locked" onclick="alert('كورس المحترفين مدفوع وهينزل بعد الكورس التاني على طول 🔥')">
       <div class="item-info">
-        <h4>3. الاحتراف والمشاريع الكبيرة</h4>
+        <h4>3. كورس الاحتراف والمشاريع الكبيرة</h4>
         <p>مستوى المحترفين • APIs ومشاريع كاملة</p>
       </div>
-      <span class="badge">قريباً ⏳</span>
+      <span class="badge">مدفوع 🔒</span>
     </div>
   </div>
 
-  <!-- 2. قائمة الدعم والتواصل -->
+  <!-- قائمة الدعم والتواصل -->
   <div class="panel" id="panelSupport">
-    <!-- واتساب مباشر -->
     <a href="https://wa.me" target="_blank" class="support-card">
       <div class="sup-right">
         <div class="sup-icon">📱</div>
@@ -154,7 +144,6 @@ footer span{color:#fbbf24;font-weight:bold}
       <span class="sup-btn sup-wa">تواصل ⬅️</span>
     </a>
 
-    <!-- قناة الواتساب -->
     <a href="#" onclick="alert('حط رابط قناة الواتساب هنا')" class="support-card">
       <div class="sup-right">
         <div class="sup-icon">📢</div>
@@ -166,7 +155,6 @@ footer span{color:#fbbf24;font-weight:bold}
       <span class="sup-btn sup-wa">انضم ⬅️</span>
     </a>
 
-    <!-- تليجرام -->
     <a href="#" onclick="alert('حط رابط قناة التليجرام هنا')" class="support-card">
       <div class="sup-right">
         <div class="sup-icon">✈</div>
@@ -178,7 +166,6 @@ footer span{color:#fbbf24;font-weight:bold}
       <span class="sup-btn">انضم ⬅️</span>
     </a>
   </div>
-
 </main>
 
 <footer>
@@ -205,6 +192,5 @@ function switchTab(tab) {
   }
 }
 </script>
-
 </body>
 </html>
