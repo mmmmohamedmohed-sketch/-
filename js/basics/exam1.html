@@ -7,20 +7,31 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:#090d16;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;padding-bottom:88px}
-header{background:rgba(17,24,39,0.95);border-bottom:1px solid #1e293b;padding:14px 18px;text-align:center;position:sticky;top:0;z-index:50}
-.title{font-size:17px;font-weight:800;color:#fbbf24}
-main{max-width:500px;margin:auto;padding:18px 16px}
-.q-card{background:#111827;border:1.5px solid #1e293b;border-radius:16px;padding:16px;margin-bottom:14px}
-.q-title{font-size:14px;font-weight:800;margin-bottom:12px;color:#fff;line-height:1.5}
-.opt{display:block;background:#090d16;border:1.5px solid #1e293b;border-radius:12px;padding:11px 14px;margin-bottom:8px;font-size:13px;color:#cbd5e1;cursor:pointer;transition:0.2s}
-.opt.sel{border-color:#38bdf8;background:rgba(56,189,248,0.12);color:#fff;font-weight:bold}
-.code-box{background:#060910;border:1px solid #1e293b;border-radius:10px;padding:10px;font-family:monospace;font-size:13px;color:#38bdf8;direction:ltr;text-align:left;margin-bottom:10px}
-textarea{width:100%;height:110px;background:#060910;color:#4ade80;border:1.5px solid #334155;border-radius:12px;padding:12px;font-family:monospace;font-size:14px;direction:ltr;text-align:left;outline:none;resize:none}
-.btn-sub{width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#090d16;font-weight:900;font-size:15px;cursor:pointer;margin-top:6px}
-.res{display:none;margin-top:14px;padding:16px;border-radius:16px;text-align:center;font-weight:bold;line-height:1.6}
-.res.pass{background:rgba(16,185,129,0.15);border:1.5px solid #10b981;color:#34d399;display:block}
-.res.fail{background:rgba(239,68,68,0.15);border:1.5px solid #ef4444;color:#f87171;display:block}
-.next-btn{display:inline-block;margin-top:12px;background:#10b981;color:#052e16;text-decoration:none;padding:12px 24px;border-radius:12px;font-weight:900}
+header{background:rgba(17,24,39,0.95);border-bottom:1px solid #1e293b;padding:12px 16px;position:sticky;top:0;z-index:50}
+.top-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.title{font-size:15px;font-weight:800;color:#fbbf24}
+.counter{font-size:12px;font-weight:800;color:#38bdf8;background:rgba(56,189,248,0.12);padding:3px 10px;border-radius:12px}
+.prog-bg{width:100%;height:7px;background:#1e293b;border-radius:10px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#f59e0b,#10b981);width:10%;transition:0.3s}
+main{max-width:500px;margin:auto;padding:20px 16px}
+.card{background:#111827;border:1.5px solid #1e293b;border-radius:20px;padding:20px}
+.lvl{display:inline-block;font-size:11px;font-weight:800;padding:4px 10px;border-radius:8px;margin-bottom:12px}
+.lvl.easy{background:rgba(16,185,129,0.15);color:#34d399}
+.lvl.med{background:rgba(251,191,36,0.15);color:#fbbf24}
+.lvl.hard{background:rgba(239,68,68,0.15);color:#f87171}
+.q-txt{font-size:16px;font-weight:800;color:#fff;line-height:1.6;margin-bottom:14px}
+.code-blk{background:#060910;border:1px solid #1e293b;border-radius:12px;padding:13px;font-family:monospace;font-size:14px;color:#38bdf8;direction:ltr;text-align:left;margin-bottom:14px;line-height:1.5}
+.opt{display:block;width:100%;text-align:right;background:#090d16;border:1.5px solid #1e293b;border-radius:14px;padding:14px;margin-bottom:10px;font-size:14px;color:#e2e8f0;font-weight:700;cursor:pointer;transition:0.15s}
+.opt:active{transform:scale(0.98);border-color:#38bdf8;background:rgba(56,189,248,0.12)}
+.opt.ltr{direction:ltr;text-align:left;font-family:monospace}
+textarea{width:100%;height:125px;background:#060910;color:#4ade80;border:1.5px solid #334155;border-radius:14px;padding:14px;font-family:monospace;font-size:14px;direction:ltr;text-align:left;outline:none;resize:none;margin-bottom:12px}
+.btn-next{width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(135deg,#10b981,#059669);color:#052e16;font-weight:900;font-size:15px;cursor:pointer}
+.res-card{text-align:center;padding:26px 18px}
+.score-circle{width:105px;height:105px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;border:4px solid}
+.msg-title{font-size:19px;font-weight:900;margin-bottom:8px}
+.msg-sub{font-size:14px;color:#cbd5e1;line-height:1.6;margin-bottom:20px}
+.action-btn{display:block;width:100%;padding:15px;border:none;border-radius:14px;font-weight:900;font-size:15px;text-decoration:none;cursor:pointer;margin-bottom:10px}
+.saved-note{font-size:12px;color:#64748b;margin-top:8px}
 nav{position:fixed;bottom:0;left:0;right:0;background:#111827;border-top:1px solid #1e293b;display:flex;padding:8px 0 10px;z-index:99}
 nav a{flex:1;text-align:center;text-decoration:none;color:#94a3b8;font-size:12px;font-weight:bold;display:flex;flex-direction:column;align-items:center;gap:3px}
 nav a span{font-size:24px;line-height:1}
@@ -28,19 +39,15 @@ nav a span{font-size:24px;line-height:1}
 </head>
 <body>
 
-<header><div class="title">📝 امتحان المرحلة الأولى (الدروس 1 - 6)</div></header>
-
-<main>
-  <div id="quiz"></div>
-
-  <div class="q-card">
-    <div class="q-title">6️⃣ التحدي العملي: اعمل متغير اسمه <b>score</b> قيمته <b>100</b> واطبعه على الشاشة:</div>
-    <textarea id="codeAns" placeholder="// اكتب الكود هنا..."></textarea>
+<header>
+  <div class="top-row">
+    <span class="title">📝 امتحان المرحلة الأولى</span>
+    <span class="counter" id="cnt">سؤال 1 / 10</span>
   </div>
+  <div class="prog-bg"><div class="prog-fill" id="bar"></div></div>
+</header>
 
-  <button class="btn-sub" onclick="grade()">✅ تسليم الامتحان وعرض النتيجة</button>
-  <div class="res" id="resBox"></div>
-</main>
+<main id="stage"></main>
 
 <nav>
   <a href="roadmap.html"><span>📚</span>الفهرس</a>
@@ -48,56 +55,100 @@ nav a span{font-size:24px;line-height:1}
 </nav>
 
 <script>
-const qs = [
-  { q: "1️⃣ ما هو الأمر الصحيح لطباعة رسالة في الجافا سكريبت؟", opts: ["Console.log('hi')", "console.log('hi')", "print('hi')"], ans: 1 },
-  { q: "2️⃣ أي كلمة نستخدمها لتعريف قيمة ثابتة لا تتغير؟", opts: ["let", "const", "text"], ans: 1 },
-  { q: "3️⃣ ما نوع البيانات في: let active = true;", opts: ["String (نص)", "Number (رقم)", "Boolean (منطقي)"], ans: 2 },
-  { q: "4️⃣ ما ناتج تنفيذ الكود: console.log('hi'.length);", opts: ["2", "3", "hi"], ans: 0 },
-  { q: "5️⃣ ما ناتج تنفيذ: console.log(Math.round(4.8));", opts: ["4", "5", "4.8"], ans: 1 }
+const questions = [
+  { type:'mcq', lvl:'easy', lvlTxt:'🟢 سهل', q:'ما هو الأمر الصحيح لطباعة رسالة على الشاشة في الجافا سكريبت؟', opts:['Console.log("hi")', 'console.log("hi")', 'print("hi")'], ltr:true, ans:1 },
+  { type:'mcq', lvl:'easy', lvlTxt:'🟢 سهل', q:'أي كلمة نستخدمها لتعريف متغير قيمته ثابتة لا تتغير أبداً؟', opts:['let', 'const', 'varName'], ltr:true, ans:1 },
+  { type:'mcq', lvl:'easy', lvlTxt:'🟢 سهل', q:'ما نوع البيانات المخزنة في هذا المتغير؟', code:'let isAdmin = false;', opts:['String (نص)', 'Number (رقم)', 'Boolean (قيمة منطقية)'], ltr:false, ans:2 },
+  { type:'mcq', lvl:'med', lvlTxt:'🟡 متوسط', q:'ما هي النتيجة التي ستظهر على الشاشة عند تشغيل الكود التالي؟', code:'let word = "Egypt";\nconsole.log(word.length);', opts:['4', '5', 'Egypt'], ltr:true, ans:1 },
+  { type:'mcq', lvl:'med', lvlTxt:'🟡 متوسط', q:'ما ناتج تنفيذ الكود التالي؟', code:'console.log(Math.round(6.4));', opts:['6', '7', '6.4'], ltr:true, ans:0 },
+  { type:'code', lvl:'med', lvlTxt:'🟡 متوسط (عملي)', q:'اكتب كود يعرف متغير اسمه score قيمته 100 ويطبعه على الشاشة:', check:(c,l)=> c.includes('score') && l.some(x=>x.trim()==='100') },
+  { type:'mcq', lvl:'med', lvlTxt:'🟡 متوسط', q:'ما ناتج تنفيذ الكود التالي؟', code:'let a = "10";\nlet b = "20";\nconsole.log(a + b);', opts:['30', '1020', 'خطأ في الكود'], ltr:false, ans:1 },
+  { type:'mcq', lvl:'hard', lvlTxt:'🔴 صعب', q:'ما ناتج تنفيذ الكود التالي؟', code:'let txt = "js";\nconsole.log(txt.toUpperCase() + "!");', opts:['js!', 'JS!', 'JS'], ltr:true, ans:1 },
+  { type:'mcq', lvl:'hard', lvlTxt:'🔴 صعب', q:'ما هو أكبر رقم سيختاره الكود التالي؟', code:'console.log(Math.max(15, 88, 42, 88.5));', opts:['88', '88.5', '42'], ltr:true, ans:1 },
+  { type:'code', lvl:'hard', lvlTxt:'🔴 صعب (عملي)', q:'اعمل متغير اسمه city قيمته "cairo" واطبعه بحروف كبيرة (CAIRO) باستخدام toUpperCase():', check:(c,l)=> c.includes('city') && c.includes('toUpperCase') && l.some(x=>x.trim()==='CAIRO') }
 ];
 
-let chosen = {};
-const qBox = document.getElementById('quiz');
+let cur = 0, score = 0;
 
-qs.forEach((item, i) => {
-  let html = `<div class="q-card"><div class="q-title">${item.q}</div>`;
-  item.opts.forEach((op, j) => {
-    html += `<div class="opt" id="o-${i}-${j}" onclick="pick(${i},${j})">${op}</div>`;
-  });
+function render(){
+  const st = document.getElementById('stage');
+  if(cur >= questions.length){ showResult(); return; }
+
+  const item = questions[cur];
+  document.getElementById('cnt').textContent = `سؤال ${cur + 1} / ${questions.length}`;
+  document.getElementById('bar').style.width = `${((cur + 1) / questions.length) * 100}%`;
+
+  let html = `<div class="card">
+    <span class="lvl ${item.lvl}">${item.lvlTxt}</span>
+    <div class="q-txt">${item.q}</div>
+    ${item.code ? `<div class="code-blk">${item.code}</div>` : ''}`;
+
+  if(item.type === 'mcq'){
+    item.opts.forEach((op, idx) => {
+      html += `<button class="opt ${item.ltr ? 'ltr' : ''}" onclick="answerMcq(${idx})">${op}</button>`;
+    });
+  } else {
+    html += `<textarea id="codeInp" placeholder="// اكتب الكود هنا..."></textarea>
+             <button class="btn-next" onclick="answerCode()">تأكيد الإجابة والانتقال ⬅️</button>`;
+  }
   html += `</div>`;
-  qBox.innerHTML += html;
-});
-
-function pick(qIdx, oIdx){
-  chosen[qIdx] = oIdx;
-  qs[qIdx].opts.forEach((_, j) => {
-    document.getElementById(`o-${qIdx}-${j}`).className = 'opt' + (j === oIdx ? ' sel' : '');
-  });
+  st.innerHTML = html;
 }
 
-function grade(){
-  let score = 0;
-  qs.forEach((item, i) => { if(chosen[i] === item.ans) score++; });
+function answerMcq(idx){
+  if(idx === questions[cur].ans) score++;
+  cur++;
+  render();
+}
 
-  const c = document.getElementById('codeAns').value.trim();
+function answerCode(){
+  const c = document.getElementById('codeInp').value.trim();
   let l = [];
   try{
     new Function('console', c)({log:(...a)=>l.push(a.join(' '))});
-    if(c.includes('score') && l.some(x => x.trim() === '100')) score++;
+    if(questions[cur].check(c, l)) score++;
   }catch(e){}
-
-  const r = document.getElementById('resBox');
-  if(score >= 5){
-    r.className = 'res pass';
-    r.innerHTML = `🏆 مبروك يا بطل! جبت ${score} من 6 واجتزت المرحلة الأولى بنجاح!<br><a href="lesson7.html" class="next-btn">ابدأ المرحلة التانية (الدرس 7) ⬅️</a>`;
-    let ex = JSON.parse(localStorage.getItem('js_completed_exams') || '[]');
-    if(!ex.includes(1)){ ex.push(1); localStorage.setItem('js_completed_exams', JSON.stringify(ex)); }
-  } else {
-    r.className = 'res fail';
-    r.innerHTML = `⚠️ جبت ${score} من 6. محتاج تجيب 5 على الأقل عشان تنجح، راجع إجاباتك والكود وحاول تاني!`;
-  }
+  cur++;
+  render();
 }
+
+function showResult(){
+  document.getElementById('cnt').textContent = 'النتيجة النهائية';
+  let exams = JSON.parse(localStorage.getItem('js_exam_scores') || '{}');
+  exams = score;
+  localStorage.setItem('js_exam_scores', JSON.stringify(exams));
+
+  let color, title, sub, btnHtml;
+  if(score <= 4){
+    color = '#ef4444';
+    title = '⚠️ أداءك سيئ ويستحسن تعيد الامتحان!';
+    sub = 'محتاج تراجع دروس المرحلة الأولى تاني، بس لو حابب تكمل عادي تقدر تدوس تحت.';
+    btnHtml = `<a href="lesson7.html" class="action-btn" style="background:#10b981;color:#052e16">كمل للمرحلة التانية (الدرس 7) ⬅️</a>
+               <button class="action-btn" style="background:#ef4444;color:#fff" onclick="location.reload()">🔄 إعادة الامتحان لتحسين الدرجة</button>`;
+  } else if(score <= 7){
+    color = '#fbbf24';
+    title = '👍 مقبول شوية.. بس تقدر تجيب أعلى!';
+    sub = 'مستواك كويس وعدّيت، تقدر تكمل للمرحلة التانية أو تعيد الامتحان عشان تقفّل الدرجة.';
+    btnHtml = `<a href="lesson7.html" class="action-btn" style="background:#10b981;color:#052e16">كمل للمرحلة التانية (الدرس 7) ⬅️</a>
+               <button class="action-btn" style="background:#1e293b;color:#fbbf24" onclick="location.reload()">🔄 إعادة لتحسين الدرجة</button>`;
+  } else {
+    color = '#10b981';
+    title = '🔥 عالمي وهتبقى مطور شاطر جداً!';
+    sub = 'إجاباتك ممتازة وفاهم الأساسيات صح 100%. جاهز للمرحلة التانية!';
+    btnHtml = `<a href="lesson7.html" class="action-btn" style="background:#10b981;color:#052e16">ابدأ المرحلة التانية (الدرس 7) ⬅️</a>`;
+  }
+
+  document.getElementById('stage').innerHTML = `
+    <div class="card res-card">
+      <div class="score-circle" style="border-color:${color};color:${color}">${score} / 10</div>
+      <div class="msg-title" style="color:${color}">${title}</div>
+      <div class="msg-sub">${sub}</div>
+      ${btnHtml}
+      <div class="saved-note">💾 تم حفظ نتيجتك (${score} من 10) في سجل الامتحان</div>
+    </div>`;
+}
+
+render();
 </script>
 </body>
-  </html>
-  
+</html>
