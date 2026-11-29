@@ -1,41 +1,143 @@
-function runCode(lessonId, checkFn) {
-  const code = document.getElementById('codeInput').value;
-  const out = document.getElementById('consoleOut');
-  const msg = document.getElementById('statusMsg');
-  let logs = [];
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript | علمني شكراً</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090d16;color:#f8fafc;font-family:system-ui,sans-serif;padding-bottom:88px}
+header{background:#111827;border-bottom:1px solid #1e293b;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:bold;color:#fbbf24;font-size:18px;display:flex;align-items:center;gap:6px}
+.logo span{font-size:22px}
+.back{background:#1e293b;color:#cbd5e1;text-decoration:none;padding:6px 12px;border-radius:8px;font-size:12px}
+main{max-width:480px;margin:auto;padding:18px 14px}
+.tab{display:none}.tab.active{display:block}
+.box{background:#111827;border:1.5px solid #1e293b;border-radius:16px;padding:18px;margin-bottom:14px}
+.hero{background:linear-gradient(145deg,#131c31,#0d1322)}
+.tag{background:rgba(16,185,129,.15);color:#34d399;font-size:12px;padding:4px 12px;border-radius:20px;display:inline-block;margin-bottom:8px}
+h1,h2{font-size:19px;margin-bottom:6px}
+p{font-size:13px;color:#94a3b8;line-height:1.5}
+.prog{background:#090d16;padding:10px;border-radius:10px;margin:14px 0;font-size:12px}
+.bar{height:7px;background:#1e293b;border-radius:10px;margin-top:6px;overflow:hidden}
+.fill{height:100%;width:5%;background:#10b981}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#10b981;color:#fff;text-decoration:none;padding:14px;border-radius:12px;font-weight:bold;font-size:15px}
+.btn span{font-size:20px}
+.row{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:#fff;gap:12px}
+.row-right{display:flex;align-items:center;gap:12px}
+.big-ico{font-size:30px;background:#1e293b;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.free{border-color:#10b981;background:linear-gradient(145deg,#064e3b,#111827)}
+.pill{font-size:11px;padding:4px 10px;border-radius:20px;font-weight:bold;background:#1e293b;color:#fbbf24;white-space:nowrap}
+.free .pill{background:#10b981;color:#052e16}
+.credit{text-align:center;font-size:11px;color:#64748b;margin-top:15px}
+.credit span{color:#fbbf24}
 
-  const customConsole = {
-    log: (...args) => logs.push(args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' '))
-  };
+/* تكبير أيقونات الشريط السفلي */
+nav{position:fixed;bottom:0;left:0;right:0;background:#111827;border-top:1px solid #1e293b;display:flex;padding:8px 0 10px;z-index:99}
+nav a{flex:1;text-align:center;text-decoration:none;color:#94a3b8;font-size:12px;font-weight:bold;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav a span{font-size:26px;line-height:1}
+nav a.active{color:#10b981}
+</style>
+</head>
+<body>
 
-  try {
-    const fn = new Function('console', code);
-    fn(customConsole);
-    out.textContent = logs.length ? logs.join('\n') : '(تم التشغيل بنجاح بدون طباعة)';
-    out.style.color = '#e2e8f0';
+<header>
+  <div class="logo"><span>⚡</span> JavaScript</div>
+  <a href="index.html" class="back">تغيير اللغة 🔄</a>
+</header>
 
-    if (checkFn && checkFn(logs, code)) {
-      msg.className = 'status-msg ok';
-      msg.textContent = '🎉 عاش يا بطل! إجابتك صح 100% واتسجلت في تقدمك.';
-      let done = JSON.parse(localStorage.getItem('js_completed_lessons') || '[]');
-      if (!done.includes(lessonId)) {
-        done.push(lessonId);
-        localStorage.setItem('js_completed_lessons', JSON.stringify(done));
-      }
-    } else if (checkFn) {
-      msg.className = 'status-msg err';
-      msg.textContent = '❌ الكود اشتغل بس لسه مش ده المطلوب في التحدي، جرب تاني!';
-    }
-  } catch (e) {
-    out.textContent = 'خطأ في الكود: ' + e.message;
-    out.style.color = '#f87171';
-    msg.className = 'status-msg err';
-    msg.textContent = '⚠️ راجع طريقة كتابة الكود (الأقواس أو علامات التنصيص).';
-  }
+<main>
+  <div class="tab active" id="t-home">
+    <div class="box hero">
+      <span class="tag">👋 أهلاً بيك يا بطل</span>
+      <h1>اتعلم برمجة بالمصري وطبق بإيدك</h1>
+      <p>ابدأ بكورس التأسيس المجاني وجرب الكود جوه كل درس.</p>
+      <div class="prog">
+        <div style="display:flex;justify-content:space-between"><span>تقدمك</span><span id="pTxt">0 / 30</span></div>
+        <div class="bar"><div class="fill" id="pBar"></div></div>
+      </div>
+      <a href="js-basics-index.html" class="btn"><span>🚀</span> ابدأ التعلم الآن</a>
+    </div>
+
+    <a href="js-intro.html" class="box row">
+      <div class="row-right">
+        <div class="big-ico">📖</div>
+        <div><h3 style="font-size:15px">مقدمة عن JavaScript</h3><p>اقرأها في دقيقة قبل ما تبدأ</p></div>
+      </div>
+      <span style="color:#38bdf8;font-size:13px;font-weight:bold">اقرأ ⬅️</span>
+    </a>
+    <div class="credit">منصة علمني شكراً • تطوير: <span>العراب محمد عبدالمنعم</span></div>
+  </div>
+
+  <div class="tab" id="t-courses">
+    <h2>مسار JavaScript</h2>
+    <p style="margin-bottom:14px">3 كورسات من الصفر للاحتراف</p>
+
+    <a href="js-basics-index.html" class="box free" style="display:block;text-decoration:none;color:#fff">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:11px;color:#6ee7b7">30 درس + 5 امتحانات</span><span class="pill">مجاني 🎁</span></div>
+      <h3 style="font-size:15px;margin-bottom:4px">1. كورس التأسيس (من تحت الصفر)</h3>
+      <p>المتغيرات، الشروط، التكرار، والدوال بالبلدي.</p>
+    </a>
+
+    <div class="box" onclick="alert('الكورس التاني مدفوع وبيتجهز حالياً! 💪')">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:11px;color:#94a3b8">المستوى المتوسط</span><span class="pill">مدفوع 🔒</span></div>
+      <h3 style="font-size:15px;margin-bottom:4px">2. كورس بناء المواقع والتطبيقات</h3>
+      <p>التحكم في الصفحات (DOM) والمصفوفات والكائنات.</p>
+    </div>
+
+    <div class="box" onclick="alert('كورس المحترفين مدفوع وهينزل قريب 🔥')">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:11px;color:#94a3b8">مستوى المحترفين</span><span class="pill">مدفوع 🔒</span></div>
+      <h3 style="font-size:15px;margin-bottom:4px">3. كورس الاحتراف والمشاريع الكبيرة</h3>
+      <p>الـ APIs والبرمجة الحديثة ومشاريع كاملة.</p>
+    </div>
+  </div>
+
+  <div class="tab" id="t-support">
+    <h2>الدعم والتواصل</h2>
+    <p style="margin-bottom:14px">تواصل مع المطور مباشرة</p>
+
+    <a href="https://wa.me" target="_blank" class="box row">
+      <div class="row-right">
+        <div class="big-ico">📱</div>
+        <div><h3 style="font-size:15px">واتساب المطور</h3><p>01013993224</p></div>
+      </div>
+      <span class="pill" style="color:#38bdf8">مراسلة</span>
+    </a>
+    <a href="#" onclick="alert('حط رابط قناة الواتساب')" class="box row">
+      <div class="row-right">
+        <div class="big-ico">📢</div>
+        <div><h3 style="font-size:15px">قناة الواتساب</h3><p>تحديثات المنصة</p></div>
+      </div>
+      <span class="pill" style="color:#38bdf8">انضمام</span>
+    </a>
+    <a href="#" onclick="alert('حط رابط التليجرام')" class="box row">
+      <div class="row-right">
+        <div class="big-ico">✈️</div>
+        <div><h3 style="font-size:15px">قناة التليجرام</h3><p>الملفات والملخصات</p></div>
+      </div>
+      <span class="pill" style="color:#38bdf8">انضمام</span>
+    </a>
+    <div class="credit">تطوير: <span>العراب محمد عبدالمنعم</span></div>
+  </div>
+</main>
+
+<nav>
+  <a href="javascript:void(0)" class="active" id="n-home" onclick="go('home')"><span>🏠</span>الرئيسية</a>
+  <a href="javascript:void(0)" id="n-courses" onclick="go('courses')"><span>📚</span>الكورسات</a>
+  <a href="javascript:void(0)" id="n-support" onclick="go('support')"><span>💬</span>الدعم</a>
+</nav>
+
+<script>
+function go(t){
+  ['home','courses','support'].forEach(x=>{
+    document.getElementById('t-'+x).style.display=(x===t?'block':'none');
+    document.getElementById('n-'+x).className=(x===t?'active':'');
+  });
 }
-
-function resetCode(defaultCode) {
-  document.getElementById('codeInput').value = defaultCode;
-  document.getElementById('consoleOut').textContent = 'النتيجة هتظهر هنا...';
-  document.getElementById('statusMsg').className = 'status-msg';
-}
+const c=JSON.parse(localStorage.getItem('js_completed_lessons')||'[]').length;
+document.getElementById('pTxt').innerText=c+' / 30';
+document.getElementById('pBar').style.width=Math.max(5,(c/30)*100)+'%';
+</script>
+</body>
+      </html>
+                                                                        
