@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مسار JavaScript | منصة علمني شكراً</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090d16;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif;line-height:1.8;min-height:100vh;display:flex;flex-direction:column}
+
+/* الهيدر */
+header{background:#131a29;border-bottom:3px solid #f7df1e;padding:25px 20px;text-align:center;position:relative}
+.back-home{display:inline-block;background:#1e293b;color:#e2e8f0;text-decoration:none;padding:6px 14px;border-radius:8px;font-size:13px;font-weight:bold;margin-bottom:15px;border:1px solid #334155}
+.back-home:hover{background:#334155}
+header h1{color:#f7df1e;font-size:26px;margin-bottom:6px}
+header p{color:#94a3b8;font-size:15px;max-width:600px;margin:0 auto}
+
+/* الحاوية */
+.container{max-width:800px;margin:30px auto;padding:0 20px;flex:1;width:100%;display:flex;flex-direction:column;gap:20px}
+
+/* كارت الكورس */
+.course-card{background:#131a29;border:2px solid #263147;border-radius:16px;padding:25px;position:relative;transition:0.2s}
+.course-card.open{border-color:#22c55e;box-shadow:0 10px 25px rgba(34,197,94,0.08)}
+.course-card.locked{opacity:0.8}
+
+.course-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.level-tag{background:rgba(56,189,248,0.15);color:#38bdf8;padding:4px 12px;border-radius:6px;font-size:12px;font-weight:bold}
+.status-open{background:rgba(34,197,94,0.15);color:#4ade80;border:1px solid #22c55e;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+.status-soon{background:rgba(247,223,30,0.12);color:#f7df1e;border:1px solid rgba(247,223,30,0.3);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+
+.course-card h2{color:#fff;font-size:21px;margin-bottom:8px}
+.course-card p{color:#cbd5e1;font-size:15px;margin-bottom:15px}
+
+.topics-list{background:#090d16;border:1px solid #1e293b;border-radius:10px;padding:15px;margin-bottom:20px}
+.topics-list h4{color:#94a3b8;font-size:13px;margin-bottom:8px}
+.topics-list ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:8px;font-size:14px;color:#e2e8f0}
+.topics-list li::before{content:"✔ ";color:#22c55e;font-weight:bold}
+.locked .topics-list li::before{content:"🔒 ";color:#64748b}
+
+.btn{display:block;width:100%;text-align:center;padding:14px;border-radius:10px;font-weight:bold;font-size:15px;text-decoration:none;border:none;cursor:pointer}
+.btn-go{background:#22c55e;color:#000}
+.btn-go:hover{background:#16a34a}
+.btn-wait{background:#1e293b;color:#94a3b8;cursor:not-allowed}
+
+footer{text-align:center;margin-top:40px;padding:20px;background:#060910;border-top:1px solid #1e293b;color:#94a3b8;font-size:13px}
+footer span{color:#f7df1e;font-weight:bold}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="back-home">➡️ رجوع للرئيسية</a>
+  <h1>⚡ مسار تعلم JavaScript الكامل</h1>
+  <p>3 كورسات متدرجة بالمصري هياخدوك من أول سطر كود لحد ما تبني مشاريع حقيقية لوحدك</p>
+</header>
+
+<div class="container">
+
+  <!-- الكورس 1 -->
+  <div class="course-card open">
+    <div class="course-header">
+      <span class="level-tag">المرحلة الأولى • 30 درس + اختبارات</span>
+      <span class="status-open">مفتوح مجاناً الآن 🔥</span>
+    </div>
+    <h2>1. الأساسيات (أول خطوة في البرمجة)</h2>
+    <p>هنا بنبني مخك البرمجي صح من البداية. هتفهم يعني إيه كود، متغيرات، شروط، تكرار، ودوال بأبسط طريقة ممكنة ومن غير أي تعقيد.</p>
+    <div class="topics-list">
+      <h4>هتتعلم إيه في الكورس ده؟</h4>
+      <ul>
+        <li>الطباعة وقواعد الكتابة</li>
+        <li>المتغيرات وأنواع البيانات</li>
+        <li>العمليات الحسابية والمنطقية</li>
+        <li>الجمل الشرطية (If / Switch)</li>
+        <li>حلقات التكرار (Loops)</li>
+        <li>الدوال (Functions) وتطبيقات عملية</li>
+      </ul>
+    </div>
+    <a href="js-basics-index.html" class="btn btn-go">ادخل على فهرس الكورس الأول ⬅️</a>
+  </div>
+
+  <!-- الكورس 2 -->
+  <div class="course-card locked">
+    <div class="course-header">
+      <span class="level-tag">المرحلة التانية • قريباً</span>
+      <span class="status-soon">قريباً ⏳</span>
+    </div>
+    <h2>2. بناء المواقع والتطبيقات (المستوى المتوسط)</h2>
+    <p>بعد ما مسكت الأساسيات في إيدك، هنا هتتعلم إزاي تتحكم في أي صفحة ويب، تغير ألوانها، تتفاعل مع زرايرها، وتتعامل مع البيانات الكبيرة.</p>
+    <div class="topics-list">
+      <h4>محتوى الكورس التاني:</h4>
+      <ul>
+        <li>المصفوفات (Arrays) بالتفصيل</li>
+        <li>الكائنات (Objects)</li>
+        <li>التحكم الكامل في الصفحة (DOM)</li>
+        <li>التعامل مع الأحداث (Events)</li>
+        <li>الحفظ في المتصفح (Local Storage)</li>
+        <li>بناء تطبيقات ويب تفاعلية</li>
+      </ul>
+    </div>
+    <button class="btn btn-wait" onclick="alert('خلص الكورس الأول الأول يا بطل، والكورس التاني هينزل قريب جداً! 💪')">قريباً — بنجهزلك الدروس 😉</button>
+  </div>
+
+  <!-- الكورس 3 -->
+  <div class="course-card locked">
+    <div class="course-header">
+      <span class="level-tag">المرحلة التالتة • قريباً</span>
+      <span class="status-soon">قريباً ⏳</span>
+    </div>
+    <h2>3. الاحتراف والمشاريع الكبيرة (مستوى المحترفين)</h2>
+    <p>هنا هتوصل لمستوى المبرمجين المحترفين. هتربط موقعك بسيرفرات خارجية، وتتعامل مع الـ APIs، وتبني مشاريع حقيقية كاملة من الصفر.</p>
+    <div class="topics-list">
+      <h4>محتوى الكورس التالت:</h4>
+      <ul>
+        <li>البرمجة غير المتزامنة (Async / Await)</li>
+        <li>جلب البيانات من السيرفرات (Fetch API)</li>
+        <li>تقنيات الجافا سكريبت الحديثة (ES6+)</li>
+        <li>التعامل مع الأخطاء باحترافية</li>
+        <li>مشاريع كاملة (طقس، متجر، مهام)</li>
+        <li>تأهيلك لدخول عالم React و Node.js</li>
+      </ul>
+    </div>
+    <button class="btn btn-wait" onclick="alert('ده مستوى المحترفين! هينزل بعد الكورس التاني على طول 🔥')">قريباً — مستوى المحترفين 🔥</button>
+  </div>
+
+</div>
+
+<footer>
+  <p>جميع الحقوق محفوظة © 2026 | <span>منصة علمني شكراً</span> — تطوير وإعداد: <span>المطور محمد عبدالمنعم محمد</span></p>
+</footer>
+
+</body>
+</html>
