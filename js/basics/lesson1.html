@@ -11,26 +11,29 @@ header{background:rgba(17,24,39,0.95);border-bottom:1px solid #1e293b;padding:12
 .top-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .badge{background:rgba(16,185,129,0.15);color:#34d399;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:800}
 .l-name{font-size:13px;color:#94a3b8;font-weight:bold}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#090d16;padding:4px;border-radius:12px;border:1px solid #1e293b}
-.t-btn{padding:9px;border:none;border-radius:9px;background:transparent;color:#94a3b8;font-weight:800;font-size:13px;cursor:pointer}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:#090d16;padding:4px;border-radius:12px;border:1px solid #1e293b}
+.t-btn{padding:9px 4px;border:none;border-radius:9px;background:transparent;color:#94a3b8;font-weight:800;font-size:12px;cursor:pointer}
 .t-btn.active{background:#1e293b;color:#fff}
 main{max-width:500px;margin:auto;padding:18px 16px}
 .view{display:none}.view.active{display:block}
 .card{background:#111827;border:1.5px solid #1e293b;border-radius:18px;padding:18px;margin-bottom:14px}
-h1{font-size:19px;font-weight:800;margin-bottom:10px;color:#fff}
-p{font-size:14px;color:#cbd5e1;line-height:1.6;margin-bottom:10px}
-.code-ex{background:#060910;border:1px solid #1e293b;border-radius:12px;padding:14px;font-family:monospace;font-size:13px;color:#38bdf8;direction:ltr;text-align:left;margin:10px 0}
-.rule{background:rgba(251,191,36,0.08);border-right:3px solid #fbbf24;padding:10px 12px;border-radius:8px;font-size:13px;color:#fde68a}
-.go-lab{width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
-.task-box{background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);border-radius:14px;padding:14px;margin-bottom:14px}
+h1{font-size:18px;font-weight:800;margin-bottom:10px;color:#fff}
+h3{font-size:14px;color:#fbbf24;margin:12px 0 6px}
+p{font-size:14px;color:#cbd5e1;line-height:1.65;margin-bottom:10px}
+.code-ex{background:#060910;border:1px solid #1e293b;border-radius:12px;padding:13px;font-family:monospace;font-size:13px;color:#38bdf8;direction:ltr;text-align:left;margin:8px 0;line-height:1.5}
+.res-tag{display:inline-block;background:rgba(16,185,129,0.12);color:#34d399;font-size:12px;padding:3px 10px;border-radius:6px;font-family:monospace;margin-bottom:8px}
+.rule{background:rgba(251,191,36,0.08);border-right:3px solid #fbbf24;padding:10px 12px;border-radius:8px;font-size:13px;color:#fde68a;line-height:1.7}
+.go-btn{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.task-box{background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);border-radius:14px;padding:14px;margin-bottom:12px}
 .task-box h2{font-size:14px;color:#38bdf8;margin-bottom:4px}
 .task-box p{font-size:13px;margin:0;color:#e2e8f0}
-textarea{width:100%;height:130px;background:#060910;color:#4ade80;border:1.5px solid #334155;border-radius:14px;padding:14px;font-family:monospace;font-size:14px;direction:ltr;text-align:left;outline:none;resize:none}
+textarea{width:100%;height:125px;background:#060910;color:#4ade80;border:1.5px solid #334155;border-radius:14px;padding:14px;font-family:monospace;font-size:14px;direction:ltr;text-align:left;outline:none;resize:none}
 textarea:focus{border-color:#10b981}
-.actions{display:flex;gap:10px;margin-top:10px}
-.btn-run{flex:1;padding:13px;border:none;border-radius:12px;background:#10b981;color:#052e16;font-weight:800;font-size:14px;cursor:pointer}
-.btn-clr{padding:13px 16px;border:none;border-radius:12px;background:#1e293b;color:#94a3b8;font-weight:bold;font-size:13px;cursor:pointer}
-.console{background:#060910;border:1px solid #1e293b;border-radius:12px;padding:12px;margin-top:12px;font-family:monospace;font-size:13px;direction:ltr;min-height:48px;color:#e2e8f0;white-space:pre-wrap}
+.actions{display:flex;gap:8px;margin-top:10px}
+.btn-run{flex:2;padding:13px;border:none;border-radius:12px;background:#10b981;color:#052e16;font-weight:800;font-size:14px;cursor:pointer}
+.btn-help{flex:1.2;padding:13px 8px;border:1px solid rgba(251,191,36,0.4);border-radius:12px;background:rgba(251,191,36,0.12);color:#fbbf24;font-weight:800;font-size:12px;cursor:pointer}
+.btn-clr{padding:13px 12px;border:none;border-radius:12px;background:#1e293b;color:#94a3b8;font-weight:bold;font-size:12px;cursor:pointer}
+.console{background:#060910;border:1px solid #1e293b;border-radius:12px;padding:12px;margin-top:12px;font-family:monospace;font-size:13px;direction:ltr;text-align:left;min-height:48px;color:#e2e8f0;white-space:pre-wrap}
 .alert{margin-top:10px;padding:12px;border-radius:12px;font-size:13px;font-weight:bold;display:none}
 .alert.ok{background:rgba(16,185,129,0.15);color:#34d399;border:1px solid #10b981;display:block}
 .alert.err{background:rgba(239,68,68,0.15);color:#f87171;border:1px solid #ef4444;display:block}
@@ -48,39 +51,65 @@ nav a span{font-size:24px;line-height:1}
     <span class="l-name">الطباعة (Console)</span>
   </div>
   <div class="tabs">
-    <button class="t-btn active" id="b-learn" onclick="sw('learn')">📖 الشرح</button>
-    <button class="t-btn" id="b-code" onclick="sw('code')">💻 التطبيق العملي</button>
+    <button class="t-btn active" id="b-rule" onclick="sw('rule')">📖 القاعدة</button>
+    <button class="t-btn" id="b-egy" onclick="sw('egy')">🇪🇬 بالمصري</button>
+    <button class="t-btn" id="b-code" onclick="sw('code')">💻 التطبيق</button>
   </div>
 </header>
 
 <main>
-  <!-- تبويب الشرح -->
-  <div class="view active" id="v-learn">
+  <!-- 1. القاعدة -->
+  <div class="view active" id="v-rule">
     <div class="card">
       <h1>أمر الطباعة console.log</h1>
       <p>عشان تخلي الجافا سكريبت تطبع أي كلمة أو رسالة على الشاشة، بنستخدم الأمر ده:</p>
-      <div class="code-ex">console.log("أهلاً بيك في علمني شكراً");</div>
+      <div class="code-ex">console.log("الكلام اللي عاوز تطبعه");</div>
       <div class="rule">
         📌 <b>قواعد مهمة:</b><br>
         1. كلمة <b>console.log</b> كلها حروف صغيرة.<br>
         2. أي نص لازم يتحط جوه علامتين تنصيص <b>" "</b>.<br>
-        3. بنقفل السطر بفاصلة منقوطة <b>;</b>.
+        3. بنقفل السطر بفاصلة منقوطة <b>;</b>
       </div>
     </div>
-    <button class="go-lab" onclick="sw('code')">انتقل للتطبيق العملي ⚡</button>
+    <button class="go-btn" onclick="sw('egy')">فهمني بالمصري أكتر ⬅️</button>
   </div>
 
-  <!-- تبويب التطبيق العملي -->
+  <!-- 2. الشرح بالمصري وأمثلة متعددة -->
+  <div class="view" id="v-egy">
+    <div class="card">
+      <h1>يعني إيه الكلام ده بالبلدي؟</h1>
+      <p>الكمبيوتر عامل زي الشخص اللي بينفذ كلامك بالحرف بس لازم تكلمه بلغته. كلمة <b>console.log</b> معناها بالبلدي: <b>"يا كمبيوتر اعرضلي الحاجة دي على الشاشة قدامي"</b>.</p>
+      
+      <h3>1️⃣ لو عاوز تطبع كلام (نص):</h3>
+      <p>لازم تحطه بين علامتين تنصيص <b>" "</b> عشان يفهم إن دي كلمة مش أمر:</p>
+      <div class="code-ex">console.log("أحمد");</div>
+      <span class="res-tag">النتيجة: أحمد</span>
+
+      <h3>2️⃣ لو عاوز تطبع رقم:</h3>
+      <p>الأرقام بتتكتب عادي من غير علامات تنصيص:</p>
+      <div class="code-ex">console.log(100);</div>
+      <span class="res-tag">النتيجة: 100</span>
+
+      <h3>3️⃣ لو عاوز تحسب مسألة وتطبع ناتجها:</h3>
+      <p>اكتب العملية الحسابية جوه القوسين وهو هيحسبها ويعرضلك الناتج فوراً:</p>
+      <div class="code-ex">console.log(5 + 3);</div>
+      <span class="res-tag">النتيجة: 8</span>
+    </div>
+    <button class="go-btn" onclick="sw('code')">يلا نطبق بإيدينا ⚡</button>
+  </div>
+
+  <!-- 3. التطبيق العملي -->
   <div class="view" id="v-code">
     <div class="task-box">
       <h2>🎯 المطلوب منك:</h2>
-      <p>اكتب الكود بنفسك من الصفر عشان يطبع كلمة <b>"مصر"</b> ودوس تشغيل.</p>
+      <p>اكتب الكود بنفسك عشان يطبع كلمة <b>"مصر"</b> ودوس تشغيل.</p>
     </div>
 
     <textarea id="editor" placeholder="// اكتب الكود هنا..."></textarea>
 
     <div class="actions">
-      <button class="btn-run" onclick="check()">▶ تشغيل وتصحيح</button>
+      <button class="btn-run" onclick="check()">▶ تشغيل</button>
+      <button class="btn-help" id="helpBtn" onclick="toggleHelp()">💡 مساعدة</button>
       <button class="btn-clr" onclick="clr()">مسح</button>
     </div>
 
@@ -96,19 +125,42 @@ nav a span{font-size:24px;line-height:1}
 </nav>
 
 <script>
+let helpOn = false;
+const sol = 'console.log("مصر");';
+
 function sw(t){
-  ['learn','code'].forEach(x=>{
+  ['rule','egy','code'].forEach(x=>{
     document.getElementById('v-'+x).className='view'+(x===t?' active':'');
     document.getElementById('b-'+x).className='t-btn'+(x===t?' active':'');
   });
 }
+
+function toggleHelp(){
+  const ed = document.getElementById('editor');
+  const btn = document.getElementById('helpBtn');
+  helpOn = !helpOn;
+  if(helpOn){
+    ed.value = sol;
+    btn.textContent = '🙈 إلغاء المساعدة';
+  } else {
+    ed.value = '';
+    btn.textContent = '💡 مساعدة';
+  }
+}
+
 function check(){
-  const c=document.getElementById('editor').value.trim(),o=document.getElementById('out'),m=document.getElementById('msg'),n=document.getElementById('nxt');
-  if(!c){m.className='alert err';m.textContent='⚠️ اكتب الكود الأول في المربع الأسود!';return;}
-  let l=[];
+  const c = document.getElementById('editor').value.trim();
+  const o = document.getElementById('out');
+  const m = document.getElementById('msg');
+  const n = document.getElementById('nxt');
+
+  if(!c){m.className='alert err';m.textContent='⚠️ اكتب الكود الأول!';return;}
+  if(helpOn){m.className='alert err';m.textContent='💡 دوس "إلغاء المساعدة" واكتب الكود بإيدك عشان يتحسبلك!';return;}
+
+  let l = [];
   try{
-    new Function('console',{log:(...a)=>l.push(a.join(' '))})(c);
-    o.textContent=l.join('\n')||'(تم التشغيل بدون طباعة)';
+    new Function('console', c)({log:(...a)=>l.push(a.join(' '))});
+    o.textContent = l.join('\n') || '(تم التشغيل بدون طباعة)';
     if(l.some(x=>x.includes('مصر'))){
       m.className='alert ok';m.textContent='🎉 عاش يا بطل! إجابتك صح واتفتحلك الدرس التاني.';
       n.style.display='block';
@@ -121,12 +173,14 @@ function check(){
     o.textContent='خطأ: '+e.message;m.className='alert err';m.textContent='⚠️ راجع كتابة console.log والأقواس وعلامات التنصيص.';
   }
 }
+
 function clr(){
+  helpOn = false;
+  document.getElementById('helpBtn').textContent = '💡 مساعدة';
   document.getElementById('editor').value='';
   document.getElementById('out').textContent='شاشة المخرجات...';
   document.getElementById('msg').className='alert';
 }
 </script>
 </body>
-        </html>
-        
+</html>
