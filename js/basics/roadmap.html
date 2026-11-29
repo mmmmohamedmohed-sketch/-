@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فهرس كورس التأسيس | علمني شكراً</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#090d16;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;padding-bottom:85px}
+header{background:rgba(17,24,39,0.95);border-bottom:1px solid #1e293b;padding:14px 18px;text-align:center;position:sticky;top:0;z-index:50}
+.title{font-size:17px;font-weight:800;color:#10b981}
+main{max-width:500px;margin:auto;padding:18px 16px;display:flex;flex-direction:column;gap:10px}
+.sec-label{font-size:12px;font-weight:800;color:#fbbf24;margin:12px 4px 2px}
+.item{background:#111827;border:1.5px solid #1e293b;border-radius:14px;padding:14px 16px;text-decoration:none;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.item.unlocked{border-color:#38bdf8;background:linear-gradient(135deg,#131c31,#111827)}
+.item.done{border-color:#10b981;background:#0d1917}
+.item.locked{opacity:0.5;cursor:not-allowed}
+.i-right{display:flex;align-items:center;gap:12px}
+.i-num{width:32px;height:32px;border-radius:10px;background:#1e293b;color:#94a3b8;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.item.unlocked .i-num{background:#38bdf8;color:#090d16}
+.item.done .i-num{background:#10b981;color:#052e16}
+.i-title{font-size:14px;font-weight:700}
+.i-status{font-size:12px;font-weight:bold;padding:4px 10px;border-radius:8px}
+.unlocked .i-status{background:rgba(56,189,248,0.15);color:#38bdf8}
+.done .i-status{background:rgba(16,185,129,0.15);color:#34d399}
+.locked .i-status{color:#64748b}
+.exam{background:rgba(245,158,11,0.08);border:1.5px solid rgba(245,158,11,0.35);border-radius:14px;padding:15px 16px;text-decoration:none;color:#fbbf24;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:14px;margin-bottom:6px}
+.exam.locked{opacity:0.45;border-color:#1e293b;color:#94a3b8;background:#111827}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111827;border-top:1px solid #1e293b;display:flex;padding:8px 0 10px;z-index:99}
+nav a{flex:1;text-align:center;text-decoration:none;color:#94a3b8;font-size:12px;font-weight:bold;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav a span{font-size:25px;line-height:1}
+</style>
+</head>
+<body>
+
+<header><div class="title">📚 فهرس كورس التأسيس</div></header>
+
+<main id="roadmap"></main>
+
+<nav>
+  <a href="hub.html"><span>🔙</span>رجوع</a>
+</nav>
+
+<script>
+const plan = [
+  { type: 'label', text: 'المرحلة 1 • الأساسيات الأولى' },
+  { id: 1, title: 'الطباعة وقواعد الكتابة (Console)', url: 'lesson1.html' },
+  { id: 2, title: 'المتغيرات (let و const)', url: 'lesson2.html' },
+  { id: 3, title: 'أنواع البيانات الأساسية', url: 'lesson3.html' },
+  { id: 4, title: 'دمج النصوص والـ Template Literals', url: 'lesson4.html' },
+  { id: 5, title: 'أدوات التعامل مع النصوص', url: 'lesson5.html' },
+  { id: 6, title: 'أدوات الأرقام والرياضيات (Math)', url: 'lesson6.html' },
+  { type: 'exam', req: 6, title: '📝 امتحان المرحلة الأولى', url: 'exam1.html' },
+
+  { type: 'label', text: 'المرحلة 2 • الحسابات والمنطق' },
+  { id: 7, title: 'العمليات الحسابية وباقي القسمة', url: 'lesson7.html' },
+  { id: 8, title: 'الزيادة والنقصان السريع (++ و --)', url: 'lesson8.html' },
+  { id: 9, title: 'تحويل البيانات (نص لرقم والعكس)', url: 'lesson9.html' },
+  { id: 10, title: 'أدوات المقارنة (أكبر وأصغر)', url: 'lesson10.html' },
+  { id: 11, title: 'الفرق الخطير بين == و ===', url: 'lesson11.html' },
+  { id: 12, title: 'البوابات المنطقية (&& و || و !)', url: 'lesson12.html' },
+  { type: 'exam', req: 12, title: '📝 امتحان المرحلة التانية', url: 'exam2.html' },
+
+  { type: 'label', text: 'المرحلة 3 • اتخاذ القرارات (الشروط)' },
+  { id: 13, title: 'قاعدة لو (if)', url: 'lesson13.html' },
+  { id: 14, title: 'لو محصلش اعمل كذا (else)', url: 'lesson14.html' },
+  { id: 15, title: 'تعدد الاحتمالات (else if)', url: 'lesson15.html' },
+  { id: 16, title: 'الشروط المتداخلة (Nested If)', url: 'lesson16.html' },
+  { id: 17, title: 'الشرط المختصر (Ternary)', url: 'lesson17.html' },
+  { id: 18, title: 'قاعدة Switch للحالات الكتيرة', url: 'lesson18.html' },
+  { type: 'exam', req: 18, title: '📝 امتحان المرحلة التالتة', url: 'exam3.html' },
+
+  { type: 'label', text: 'المرحلة 4 • التكرار (Loops)' },
+  { id: 19, title: 'يعني إيه تكرار وليه بنحتاجه؟', url: 'lesson19.html' },
+  { id: 20, title: 'حلقة التكرار الأشهر (for loop)', url: 'lesson20.html' },
+  { id: 21, title: 'تطبيقات عملية على for', url: 'lesson21.html' },
+  { id: 22, title: 'حلقة التكرار الشرطية (while)', url: 'lesson22.html' },
+  { id: 23, title: 'نفذ الأول وبعدين اسأل (do while)', url: 'lesson23.html' },
+  { id: 24, title: 'الفرامل والتخطي (break و continue)', url: 'lesson24.html' },
+  { type: 'exam', req: 24, title: '📝 امتحان المرحلة الرابعة', url: 'exam4.html' },
+
+  { type: 'label', text: 'المرحلة 5 • الدوال وبناء البرامج' },
+  { id: 25, title: 'يعني إيه دالة (Function)؟', url: 'lesson25.html' },
+  { id: 26, title: 'إرسال بيانات للدالة (Parameters)', url: 'lesson26.html' },
+  { id: 27, title: 'إرجاع نتيجة من الدالة (return)', url: 'lesson27.html' },
+  { id: 28, title: 'نطاق المتغيرات (Scope)', url: 'lesson28.html' },
+  { id: 29, title: 'الدوال السهمية (Arrow Functions)', url: 'lesson29.html' },
+  { id: 30, title: 'المشروع الختامي للكورس', url: 'lesson30.html' },
+  { type: 'exam', req: 30, title: '🏆 الامتحان النهائي لكورس التأسيس', url: 'exam5.html' }
+];
+
+const done = JSON.parse(localStorage.getItem('js_completed_lessons') || '[]');
+const box = document.getElementById('roadmap');
+
+plan.forEach(step => {
+  if (step.type === 'label') {
+    box.innerHTML += `<div class="sec-label">${step.text}</div>`;
+  } else if (step.type === 'exam') {
+    const isOpen = done.includes(step.req);
+    box.innerHTML += `<a href="${isOpen ? step.url : 'javascript:void(0)'}" onclick="${isOpen ? '' : `alert('🔒 خلص الدرس رقم ${step.req} الأول!')`}" class="exam ${isOpen ? '' : 'locked'}"><span>${step.title}</span><span>${isOpen ? 'ابدأ ⬅️' : '🔒'}</span></a>`;
+  } else {
+    const isDone = done.includes(step.id);
+    const isUnlocked = step.id === 1 || done.includes(step.id - 1);
+    const state = isDone ? 'done' : (isUnlocked ? 'unlocked' : 'locked');
+    box.innerHTML += `<a href="${isUnlocked ? step.url : 'javascript:void(0)'}" onclick="${isUnlocked ? '' : `alert('🔒 خلص الدرس رقم ${step.id - 1} الأول!')`}" class="item ${state}"><div class="i-right"><span class="i-num">${isDone ? '✓' : step.id}</span><span class="i-title">${step.title}</span></div><span class="i-status">${isDone ? 'مكتمل ✅' : (isUnlocked ? 'ابدأ ⬅️' : '🔒')}</span></a>`;
+  }
+});
+</script>
+</body>
+</html>
