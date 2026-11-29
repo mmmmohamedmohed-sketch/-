@@ -34,7 +34,7 @@ textarea:focus{border-color:#10b981}
 .btn-help{flex:1.2;padding:13px 8px;border:1px solid rgba(251,191,36,0.4);border-radius:12px;background:rgba(251,191,36,0.12);color:#fbbf24;font-weight:800;font-size:12px;cursor:pointer}
 .btn-clr{padding:13px 12px;border:none;border-radius:12px;background:#1e293b;color:#94a3b8;font-weight:bold;font-size:12px;cursor:pointer}
 .console{background:#060910;border:1px solid #1e293b;border-radius:12px;padding:12px;margin-top:12px;font-family:monospace;font-size:13px;direction:ltr;text-align:left;min-height:48px;color:#e2e8f0;white-space:pre-wrap}
-.alert{margin-top:10px;padding:12px;border-radius:12px;font-size:13px;font-weight:bold;display:none}
+.alert{margin-top:10px;padding:12px;border-radius:12px;font-size:13px;font-weight:bold;display:none;line-height:1.6}
 .alert.ok{background:rgba(16,185,129,0.15);color:#34d399;border:1px solid #10b981;display:block}
 .alert.err{background:rgba(239,68,68,0.15);color:#f87171;border:1px solid #ef4444;display:block}
 .next-lesson{display:none;margin-top:12px;text-align:center;background:#3b82f6;color:#fff;text-decoration:none;padding:14px;border-radius:12px;font-weight:800;font-size:15px}
@@ -58,7 +58,6 @@ nav a span{font-size:24px;line-height:1}
 </header>
 
 <main>
-  <!-- 1. القاعدة -->
   <div class="view active" id="v-rule">
     <div class="card">
       <h1>أمر الطباعة console.log</h1>
@@ -68,13 +67,12 @@ nav a span{font-size:24px;line-height:1}
         📌 <b>قواعد مهمة:</b><br>
         1. كلمة <b>console.log</b> كلها حروف صغيرة.<br>
         2. أي نص لازم يتحط جوه علامتين تنصيص <b>" "</b>.<br>
-        3. بنقفل السطر بفاصلة منقوطة <b>;</b>
+        3. يفضل تقفل السطر بفاصلة منقوطة <b>;</b>
       </div>
     </div>
     <button class="go-btn" onclick="sw('egy')">فهمني بالمصري أكتر ⬅️</button>
   </div>
 
-  <!-- 2. الشرح بالمصري وأمثلة متعددة -->
   <div class="view" id="v-egy">
     <div class="card">
       <h1>يعني إيه الكلام ده بالبلدي؟</h1>
@@ -98,7 +96,6 @@ nav a span{font-size:24px;line-height:1}
     <button class="go-btn" onclick="sw('code')">يلا نطبق بإيدينا ⚡</button>
   </div>
 
-  <!-- 3. التطبيق العملي -->
   <div class="view" id="v-code">
     <div class="task-box">
       <h2>🎯 المطلوب منك:</h2>
@@ -136,41 +133,46 @@ function sw(t){
 }
 
 function toggleHelp(){
-  const ed = document.getElementById('editor');
-  const btn = document.getElementById('helpBtn');
+  const ed = document.getElementById('editor'), btn = document.getElementById('helpBtn');
   helpOn = !helpOn;
-  if(helpOn){
-    ed.value = sol;
-    btn.textContent = '🙈 إلغاء المساعدة';
-  } else {
-    ed.value = '';
-    btn.textContent = '💡 مساعدة';
-  }
+  ed.value = helpOn ? sol : '';
+  btn.textContent = helpOn ? '🙈 إلغاء المساعدة' : '💡 مساعدة';
+}
+
+function explainError(c){
+  if(/Console|CONSOLE/.test(c)) return '⚠️ كلمة console لازم تتكتب كلها حروف صغيرة (c مش C).';
+  if(!c.includes('console.log')) return '⚠️ اتأكد إنك كاتب الأمر console.log صح بالنقطة اللي في النص.';
+  if(((c.match(/"/g)||[]).length % 2 !== 0) || ((c.match(/'/g)||[]).length % 2 !== 0)) return '⚠️ نسيت تقفل علامة التنصيص " " حوالين الكلمة.';
+  if((c.match(/\(/g)||[]).length !== (c.match(/\)/g)||[]).length) return '⚠️ نسيت تفتح أو تقفل القوسين ( ) بتوع الأمر.';
+  if(!c.includes('"') && !c.includes("'")) return '⚠️ لازم تحط كلمة مصر جوه علامتين تنصيص "مصر" عشان الكمبيوتر يفهم إنها نص.';
+  return '⚠️ في غلطة بسيطة في كتابة الكود، راجع الحروف والأقواس.';
 }
 
 function check(){
   const c = document.getElementById('editor').value.trim();
-  const o = document.getElementById('out');
-  const m = document.getElementById('msg');
-  const n = document.getElementById('nxt');
+  const o = document.getElementById('out'), m = document.getElementById('msg'), n = document.getElementById('nxt');
 
-  if(!c){m.className='alert err';m.textContent='⚠️ اكتب الكود الأول!';return;}
+  if(!c){m.className='alert err';m.textContent='⚠️ المربع فاضي! اكتب الكود الأول.';return;}
   if(helpOn){m.className='alert err';m.textContent='💡 دوس "إلغاء المساعدة" واكتب الكود بإيدك عشان يتحسبلك!';return;}
 
   let l = [];
   try{
     new Function('console', c)({log:(...a)=>l.push(a.join(' '))});
     o.textContent = l.join('\n') || '(تم التشغيل بدون طباعة)';
-    if(l.some(x=>x.includes('مصر'))){
-      m.className='alert ok';m.textContent='🎉 عاش يا بطل! إجابتك صح واتفتحلك الدرس التاني.';
+    if(l.some(x => x.trim() === 'مصر')){
+      m.className='alert ok';m.textContent='🎉 عاش يا بطل! إجابتك صح 100% واتفتحلك الدرس التاني.';
       n.style.display='block';
       let d=JSON.parse(localStorage.getItem('js_completed_lessons')||'[]');
       if(!d.includes(1)){d.push(1);localStorage.setItem('js_completed_lessons',JSON.stringify(d));}
+    }else if(l.length > 0){
+      m.className='alert err';m.textContent='❌ الكود اشتغل وطبع "' + l.join(' ') + '"، بس المطلوب تطبع كلمة "مصر" بالظبط.';
     }else{
-      m.className='alert err';m.textContent='❌ الكود اشتغل بس لسه مطبعتش كلمة "مصر".';
+      m.className='alert err';m.textContent='❌ الكود اشتغل بس مطبعش حاجة، اتأكد إنك استخدمت console.log.';
     }
   }catch(e){
-    o.textContent='خطأ: '+e.message;m.className='alert err';m.textContent='⚠️ راجع كتابة console.log والأقواس وعلامات التنصيص.';
+    o.textContent = '❌ خطأ في الكود';
+    m.className='alert err';
+    m.textContent = explainError(c);
   }
 }
 
