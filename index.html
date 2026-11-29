@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة علمني شكراً | اتعلم برمجة بالمصري</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090d16;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif;line-height:1.8;min-height:100vh;display:flex;flex-direction:column}
+
+/* الهيدر */
+header{background:linear-gradient(180deg, #131a29 0%, #090d16 100%);border-bottom:2px solid #1e293b;padding:40px 20px;text-align:center}
+.brand-badge{background:rgba(247,223,30,0.12);color:#f7df1e;border:1px solid rgba(247,223,30,0.3);padding:6px 16px;border-radius:50px;font-size:13px;font-weight:bold;display:inline-block;margin-bottom:15px}
+header h1{color:#fff;font-size:32px;margin-bottom:10px;letter-spacing:-0.5px}
+header h1 span{color:#f7df1e}
+header p{color:#94a3b8;font-size:16px;max-width:600px;margin:0 auto}
+
+/* الحاوية الرئيسية */
+.container{max-width:950px;margin:30px auto;padding:0 20px;flex:1;width:100%}
+
+.section-title{text-align:center;margin-bottom:25px}
+.section-title h2{color:#fff;font-size:22px;margin-bottom:5px}
+.section-title p{color:#94a3b8;font-size:14px}
+
+/* شبكة الـ 4 مربعات */
+.tracks-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:20px;margin-bottom:40px}
+
+.track-card{background:#131a29;border:2px solid #263147;border-radius:16px;padding:25px;text-decoration:none;color:inherit;transition:all 0.25s ease;position:relative;display:flex;flex-direction:column;justify-content:space-between}
+
+/* الكارت الشغال */
+.track-card.active{border-color:#f7df1e;box-shadow:0 10px 30px rgba(247,223,30,0.08);cursor:pointer}
+.track-card.active:hover{transform:translateY(-5px);background:#172033;box-shadow:0 15px 35px rgba(247,223,30,0.15)}
+
+/* الكروت اللي لسه قريباً */
+.track-card.soon{opacity:0.75;cursor:not-allowed}
+.track-card.soon:hover{border-color:#334155}
+
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.lang-icon{font-size:34px;background:#090d16;width:55px;height:55px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid #1e293b}
+
+.status-badge{padding:4px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+.status-open{background:rgba(34,197,94,0.15);color:#4ade80;border:1px solid #22c55e}
+.status-soon{background:rgba(148,163,184,0.15);color:#94a3b8;border:1px solid #334155}
+
+.track-card h3{color:#fff;font-size:20px;margin-bottom:8px}
+.track-card p{color:#94a3b8;font-size:14px;margin-bottom:20px;line-height:1.6}
+
+.card-btn{text-align:center;padding:12px;border-radius:10px;font-weight:bold;font-size:14px}
+.btn-start{background:#f7df1e;color:#000}
+.btn-disabled{background:#1e293b;color:#64748b}
+
+/* مميزات المنصة */
+.features{background:#131a29;border:1px solid #263147;border-radius:16px;padding:25px;display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:20px;text-align:center}
+.feat-item h4{color:#38bdf8;font-size:16px;margin-bottom:5px}
+.feat-item p{color:#94a3b8;font-size:13px}
+
+/* الفوتر */
+footer{text-align:center;margin-top:40px;padding:20px;background:#060910;border-top:1px solid #1e293b;color:#94a3b8;font-size:13px}
+footer span{color:#f7df1e;font-weight:bold}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand-badge">🚀 أول منصة برمجة بالمصري ومن غير كلكعة</div>
+  <h1>منصة <span>علمني شكراً</span></h1>
+  <p>هنا هتفهم البرمجة بالبلدي، وهتكتب كود بإيدك وتجربه في نفس اللحظة من غير ما تحتاج برامج تقيلة ولا إنجليزي معقد.</p>
+</header>
+
+<div class="container">
+
+  <div class="section-title">
+    <h2>اختار اللغة اللي عاوز تبدأ بيها 👇</h2>
+    <p>ابدأ بالجافا سكريبت دلوقتي، وباقي اللغات بنجهزها وهتنزل قريب جداً</p>
+  </div>
+
+  <div class="tracks-grid">
+
+    <!-- 1. مربع الجافا سكريبت (شغال) -->
+    <a href="js-courses.html" class="track-card active">
+      <div>
+        <div class="card-top">
+          <div class="lang-icon">⚡</div>
+          <span class="status-badge status-open">متاح الآن 🔥</span>
+        </div>
+        <h3>تعلم JavaScript</h3>
+        <p>عقل وروح المواقع والتطبيقات. 3 كورسات كاملة هياخدوك من الصفر لحد ما تبقى وحش في البرمجة.</p>
+      </div>
+      <div class="card-btn btn-start">ادخل شوف الكورسات ⬅️</div>
+    </a>
+
+    <!-- 2. مربع HTML (قريباً) -->
+    <div class="track-card soon" onclick="alert('اصبر علينا شوية يا بطل! كورس HTML بيتطبخ على نار هادية وهينزل قريب 😉')">
+      <div>
+        <div class="card-top">
+          <div class="lang-icon">🌐</div>
+          <span class="status-badge status-soon">قريباً ⏳</span>
+        </div>
+        <h3>تعلم HTML</h3>
+        <p>الأساس والهيكل بتاع أي موقع في الدنيا. هتعرف إزاي تبني صفحات الويب من الصفر وببساطة.</p>
+      </div>
+      <div class="card-btn btn-disabled">قريباً جداً...</div>
+    </div>
+
+    <!-- 3. مربع CSS (قريباً) -->
+    <div class="track-card soon" onclick="alert('كورس CSS بيتجهز دلوقتي عشان تطلع مواقع شكلها يفتح النفس! قريباً 😉')">
+      <div>
+        <div class="card-top">
+          <div class="lang-icon">🎨</div>
+          <span class="status-badge status-soon">قريباً ⏳</span>
+        </div>
+        <h3>تعلم CSS</h3>
+        <p>الألوان، التصميم، والحركات اللي بتخلي شكل الموقع شيك ويشتغل على الموبايل والكمبيوتر.</p>
+      </div>
+      <div class="card-btn btn-disabled">قريباً جداً...</div>
+    </div>
+
+    <!-- 4. مربع Python (قريباً) -->
+    <div class="track-card soon" onclick="alert('بايثون جاية في السكة! بنجهزلك شرح رايق بالمصري 😉')">
+      <div>
+        <div class="card-top">
+          <div class="lang-icon">🐍</div>
+          <span class="status-badge status-soon">قريباً ⏳</span>
+        </div>
+        <h3>تعلم Python</h3>
+        <p>أسهل لغة للمبتدئين وأقوى لغة في الذكاء الاصطناعي وتحليل البيانات والبرمجة السريعة.</p>
+      </div>
+      <div class="card-btn btn-disabled">قريباً جداً...</div>
+    </div>
+
+  </div>
+
+  <!-- مميزات سريعة -->
+  <div class="features">
+    <div class="feat-item">
+      <h4>🗣️ شرح بالمصري البلدي</h4>
+      <p>مفيش مصطلحات تكلكعك، بنفهمك الفكرة كأننا قاعدين على القهوة.</p>
+    </div>
+    <div class="feat-item">
+      <h4>💻 محرر كود جوه الدرس</h4>
+      <p>اقرأ الفكرة وجرب الكود بإيدك فوراً والمنصة هتصححلك.</p>
+    </div>
+    <div class="feat-item">
+      <h4>🎯 اختبارات على كل مرحلة</h4>
+      <p>عشان تتأكد إنك هضمت الكلام صح قبل ما تدخل على اللي بعده.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>جميع الحقوق محفوظة © 2026 | <span>منصة علمني شكراً</span> — تطوير وإعداد: <span>المطور محمد عبدالمنعم محمد</span></p>
+</footer>
+
+</body>
+  </html>
+  
