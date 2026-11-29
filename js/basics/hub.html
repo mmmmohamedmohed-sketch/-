@@ -28,16 +28,16 @@ nav a span{font-size:25px;line-height:1}
 
 <main>
   <div class="grid">
-    <a href="lesson1.html" id="resumeBtn" class="sq primary">
+    <a href="lessons.html" class="sq primary">
       <div class="sq-ico">🚀</div>
       <h2>ابدأ التعلم</h2>
-      <span id="resumeTxt">الدرس 1</span>
+      <span id="resumeTxt">اختار درسك</span>
     </a>
 
     <a href="roadmap.html" class="sq">
       <div class="sq-ico">📚</div>
       <h2>الفهرس</h2>
-      <span>30 درس + 5 امتحانات</span>
+      <span>خطة الكورس كاملة</span>
     </a>
   </div>
 </main>
@@ -49,8 +49,7 @@ nav a span{font-size:25px;line-height:1}
 <script>
 const done = JSON.parse(localStorage.getItem('js_completed_lessons') || '[]');
 const next = done.length ? Math.min(30, Math.max(...done) + 1) : 1;
-document.getElementById('resumeBtn').href = 'lesson' + next + '.html';
-document.getElementById('resumeTxt').innerText = next === 1 ? 'ابدأ من الدرس 1' : 'كمل الدرس ' + next;
+document.getElementById('resumeTxt').innerText = 'وصلت للدرس ' + next;
 </script>
 </body>
 </html>
