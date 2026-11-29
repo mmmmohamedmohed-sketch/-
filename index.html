@@ -3,103 +3,74 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>منصة علمني شكراً</title>
+<title>علمني شكراً | منصة البرمجة بالمصري</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#0b111e;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between}
-
-/* الشريط العلوي */
-nav{background:#111827;border-bottom:1px solid #1f2937;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#090d16;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{background:rgba(17,24,39,0.95);border-bottom:1px solid #1e293b;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
 .brand{display:flex;align-items:center;gap:10px}
-.brand-logo{background:#f59e0b;color:#0b111e;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px}
-.brand-text h1{font-size:17px;color:#fff;line-height:1.2}
-.brand-text span{font-size:11px;color:#9ca3af;display:block}
-.version-badge{background:rgba(245,158,11,0.12);color:#fbbf24;border:1px solid rgba(245,158,11,0.3);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:bold}
-
-/* المحتوى الرئيسي */
-main{max-width:520px;width:100%;margin:auto;padding:25px 16px;text-align:center}
-
-.pill{display:inline-block;background:rgba(56,189,248,0.1);color:#38bdf8;border:1px solid rgba(56,189,248,0.25);padding:5px 14px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:12px}
-.main-title{font-size:24px;color:#fff;margin-bottom:6px;font-weight:800}
-.sub-title{font-size:14px;color:#9ca3af;margin-bottom:25px}
-
-/* شبكة المربعات 2×2 */
-.grid-2x2{display:grid;grid-template-columns:repeat(2, 1fr);gap:14px}
-
-.card{border-radius:16px;padding:22px 12px;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:transform 0.2s, box-shadow 0.2s;position:relative;overflow:hidden}
-.card:active{transform:scale(0.97)}
-
-.card-icon{font-size:32px;margin-bottom:4px}
-.card-lang{font-size:18px;font-weight:800;letter-spacing:0.5px;direction:ltr}
-.card-tag{font-size:11px;font-weight:bold;padding:4px 10px;border-radius:20px}
-
-/* كارت JavaScript (المتاح) */
-.card-js{background:linear-gradient(145deg, #064e3b 0%, #0b111e 100%);border:1.5px solid #10b981;color:#fff;box-shadow:0 8px 20px rgba(16,185,129,0.12)}
-.card-js:hover{transform:translateY(-3px);box-shadow:0 12px 25px rgba(16,185,129,0.2)}
-.card-js .card-tag{background:#10b981;color:#052e16}
-
-/* الكروت القادمة (مريحة وهادية) */
-.card-soon{background:linear-gradient(145deg, #161f33 0%, #0e1525 100%);border:1.5px solid #1e293b;color:#cbd5e1;cursor:pointer}
-.card-soon:hover{border-color:#334155}
-.card-soon .card-tag{background:#1e293b;color:#94a3b8}
-
-/* الفوتر */
-footer{text-align:center;padding:16px;border-top:1px solid #1f2937;color:#6b7280;font-size:12px}
-footer span{color:#fbbf24;font-weight:bold}
+.brand-ico{background:#fbbf24;color:#090d16;font-weight:900;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.brand-txt h1{font-size:17px;font-weight:800;color:#fff}
+.brand-txt p{font-size:11px;color:#94a3b8}
+.ver{background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.3);color:#fbbf24;font-size:11px;font-weight:bold;padding:4px 12px;border-radius:20px}
+main{max-width:480px;width:100%;margin:auto;padding:24px 16px;text-align:center}
+.pill-top{display:inline-block;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.25);color:#38bdf8;font-size:12px;font-weight:bold;padding:5px 14px;border-radius:20px;margin-bottom:14px}
+h2{font-size:24px;font-weight:800;margin-bottom:6px}
+.sub{font-size:13px;color:#94a3b8;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#111827;border:1.5px solid #1e293b;border-radius:20px;padding:24px 14px;text-decoration:none;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:175px;transition:0.2s}
+.card.active{border-color:#10b981;background:linear-gradient(160deg,#064e3b 0%,#111827 80%);box-shadow:0 8px 25px rgba(16,185,129,0.15)}
+.card.active:active{transform:scale(0.97)}
+.ico{font-size:40px}
+.card h3{font-size:18px;font-weight:800}
+.tag{font-size:11px;font-weight:bold;padding:4px 12px;border-radius:20px;background:#1e293b;color:#94a3b8}
+.active .tag{background:#10b981;color:#052e16}
+footer{text-align:center;font-size:11px;color:#64748b;padding:16px}
+footer span{color:#fbbf24}
 </style>
 </head>
 <body>
 
-<nav>
+<header>
   <div class="brand">
-    <div class="brand-logo">&lt;/&gt;</div>
-    <div class="brand-text">
-      <h1>علمني شكراً</h1>
-      <span>منصة البرمجة بالمصري</span>
-    </div>
+    <div class="brand-ico">&lt;/&gt;</div>
+    <div class="brand-txt"><h1>علمني شكراً</h1><p>منصة البرمجة بالمصري</p></div>
   </div>
-  <div class="version-badge">الإصدار 1.0 🔥</div>
-</nav>
+  <span class="ver">الإصدار 1.0 🔥</span>
+</header>
 
 <main>
-  <div class="pill">⚡ اتعلم وطبق بإيدك</div>
-  <h2 class="main-title">اختار لغة البرمجة</h2>
-  <p class="sub-title">ابدأ رحلتك دلوقتي بأبسط شرح في مصر</p>
+  <span class="pill-top">⚡ اتعلم وطبق بإيدك</span>
+  <h2>اختار لغة البرمجة</h2>
+  <p class="sub">ابدأ رحلتك دلوقتي بأبسط شرح في مصر</p>
 
-  <div class="grid-2x2">
-    <!-- 1. JavaScript -->
-    <a href="js-courses.html" class="card card-js">
-      <div class="card-icon">⚡</div>
-      <div class="card-lang">JavaScript</div>
-      <span class="card-tag">ابدأ الآن ⬅️</span>
+  <div class="grid">
+    <a href="js/index.html" class="card active">
+      <div class="ico">⚡</div>
+      <h3>JavaScript</h3>
+      <span class="tag">ابدأ الآن ⬅️</span>
     </a>
 
-    <!-- 2. HTML -->
-    <div class="card card-soon" onclick="alert('كورس HTML بيتجهز وهينزل قريب جداً 😉')">
-      <div class="card-icon">🌐</div>
-      <div class="card-lang">HTML</div>
-      <span class="card-tag">قريباً ⏳</span>
+    <div class="card" onclick="alert('قريباً سيتم إطلاق مسار HTML! 🌐')">
+      <div class="ico">🌐</div>
+      <h3>HTML</h3>
+      <span class="tag">قريباً ⏳</span>
     </div>
 
-    <!-- 3. CSS -->
-    <div class="card card-soon" onclick="alert('كورس CSS بيتجهز وهينزل قريب جداً 😉')">
-      <div class="card-icon">🎨</div>
-      <div class="card-lang">CSS</div>
-      <span class="card-tag">قريباً ⏳</span>
+    <div class="card" onclick="alert('قريباً سيتم إطلاق مسار CSS! 🎨')">
+      <div class="ico">🎨</div>
+      <h3>CSS</h3>
+      <span class="tag">قريباً ⏳</span>
     </div>
 
-    <!-- 4. Python -->
-    <div class="card card-soon" onclick="alert('كورس Python بيتجهز وهينزل قريب جداً 😉')">
-      <div class="card-icon">🐍</div>
-      <div class="card-lang">Python</div>
-      <span class="card-tag">قريباً ⏳</span>
+    <div class="card" onclick="alert('قريباً سيتم إطلاق مسار Python! 🐍')">
+      <div class="ico">🐍</div>
+      <h3>Python</h3>
+      <span class="tag">قريباً ⏳</span>
     </div>
   </div>
 </main>
 
-<footer>
-  جميع الحقوق محفوظة © 2026 | تطوير: <span>العراب محمد عبدالمنعم</span>
-</footer>
-
+<footer>جميع الحقوق محفوظة © 2026 | تطوير: <span>العراب محمد عبدالمنعم</span></footer>
 </body>
 </html>
