@@ -3,79 +3,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Python | علمني شكراً</title>
+<title>دروس كورس التأسيس Python | علمني شكراً</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:#090d16;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;padding-bottom:88px}
-header{background:rgba(17,24,39,0.95);border-bottom:1px solid #1e293b;padding:14px 18px;display:flex;justify-content:center;align-items:center;position:sticky;top:0;z-index:50}
-.logo{font-weight:800;color:#fbbf24;font-size:19px;display:flex;align-items:center;gap:8px}
-main{max-width:500px;margin:auto;padding:22px 16px}
-.tab{display:none}.tab.active{display:block}
-.sec-title{font-size:19px;font-weight:800;margin-bottom:16px;text-align:center}
+header{background:rgba(17,24,39,0.95);border-bottom:1px solid #1e293b;padding:14px 18px;text-align:center;position:sticky;top:0;z-index:50}
+.title{font-size:17px;font-weight:800;color:#10b981}
+main{max-width:500px;margin:auto;padding:18px 16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#111827;border:1.5px solid #1e293b;border-radius:18px;padding:18px 12px;text-align:center;text-decoration:none;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;min-height:200px;position:relative;cursor:pointer}
-.card.free{border-color:#10b981;background:linear-gradient(160deg,#064e3b 0%,#111827 80%)}
-.card.vip{border-color:#f59e0b;background:linear-gradient(160deg,#451a03 0%,#111827 85%)}
-.badge-top{position:absolute;top:10px;left:10px;background:#ef4444;color:#fff;font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px}
-.vip .badge-top{background:#f59e0b;color:#090d16}
-.ico{font-size:36px;margin-top:10px}
-.card h3{font-size:14px;font-weight:800;line-height:1.4}
-.price-box{display:flex;flex-direction:column;align-items:center;gap:2px}
-.old-p{font-size:11px;color:#94a3b8;text-decoration:line-through}
-.new-p{font-size:13px;font-weight:800;color:#fbbf24;background:rgba(251,191,36,0.12);padding:4px 12px;border-radius:20px;border:1px solid rgba(251,191,36,0.3)}
-.free .new-p{background:#10b981;color:#052e16;border:none}
-.vip .new-p{background:#f59e0b;color:#090d16;border:none}
+.box{background:#111827;border:1.5px solid #1e293b;border-radius:18px;padding:20px 12px;text-align:center;text-decoration:none;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:135px;position:relative;transition:0.2s}
+.box.open{border-color:#38bdf8;background:linear-gradient(160deg,#131c31 0%,#111827 85%)}
+.box.done{border-color:#10b981;background:linear-gradient(160deg,#064e3b 0%,#111827 85%)}
+.box.locked{opacity:0.48;cursor:not-allowed}
+.box.exam{grid-column:span 2;min-height:85px;flex-direction:row;justify-content:space-between;padding:16px 20px;border-color:rgba(245,158,11,0.4);background:rgba(245,158,11,0.08)}
+.box.exam.locked{border-color:#1e293b;background:#111827}
+.corner{position:absolute;top:10px;left:10px;font-size:15px}
+.exam .corner{position:static;font-size:18px}
+.num{font-size:24px;font-weight:900;color:#fff}
+.done .num{color:#34d399}
+.open .num{color:#38bdf8}
+.lbl{font-size:13px;font-weight:700;color:#cbd5e1;line-height:1.4}
+.exam .lbl{font-size:14px;color:#fbbf24;font-weight:800}
+.exam.locked .lbl{color:#94a3b8}
 nav{position:fixed;bottom:0;left:0;right:0;background:#111827;border-top:1px solid #1e293b;display:flex;padding:8px 0 10px;z-index:99}
 nav a{flex:1;text-align:center;text-decoration:none;color:#94a3b8;font-size:12px;font-weight:bold;display:flex;flex-direction:column;align-items:center;gap:3px}
 nav a span{font-size:25px;line-height:1}
-nav a.active{color:#10b981}
 </style>
 </head>
 <body>
 
-<header><div class="logo"><span>🐍</span> مسار Python</div></header>
+<header><div class="title">🚀 اختار الدرس (Python)</div></header>
 
 <main>
-  <div class="tab active" id="t-courses">
-    <h2 class="sec-title">اختار الكورس المناسب ليك</h2>
-    <div class="grid">
-      <a href="basics/hub.html" class="card free">
-        <div class="ico">🎯</div>
-        <h3>1. كورس التأسيس</h3>
-        <div class="price-box"><span class="old-p">100 ج.م</span><span class="new-p">مجاني 🎁</span></div>
-      </a>
-
-      <div class="card" onclick="buy('هياكل البيانات والـ OOP', '130 ج.م')">
-        <span class="badge-top">خصم 35%</span>
-        <div class="ico">🧠</div>
-        <h3>2. البيانات والـ OOP</h3>
-        <div class="price-box"><span class="old-p">200 ج.م</span><span class="new-p">130 ج.م 🔒</span></div>
-      </div>
-
-      <div class="card" onclick="buy('الأتمتة والذكاء الاصطناعي', '200 ج.م')">
-        <span class="badge-top">خصم 55%</span>
-        <div class="ico">🤖</div>
-        <h3>3. الأتمتة والـ AI</h3>
-        <div class="price-box"><span class="old-p">450 ج.م</span><span class="new-p">200 ج.م 🔒</span></div>
-      </div>
-
-      <div class="card vip" onclick="buy('باقة Python الكاملة', '250 ج.م')">
-        <span class="badge-top">وفر 400 ج.م 🔥</span>
-        <div class="ico">👑</div>
-        <h3>4. البايثون كاملة (الشاملة)</h3>
-        <div class="price-box"><span class="old-p">650 ج.م</span><span class="new-p">250 ج.م 🔒</span></div>
-      </div>
-    </div>
-  </div>
+  <div class="grid" id="grid"></div>
 </main>
 
 <nav>
-  <a href="javascript:void(0)" class="active"><span>📚</span>الكورسات</a>
-  <a href="../index.html"><span>🔙</span>رجوع</a>
+  <a href="roadmap.html"><span>📚</span>الفهرس</a>
+  <a href="hub.html"><span>🔙</span>رجوع</a>
 </nav>
 
 <script>
-function buy(n,p){alert('🔒 ' + n + '\nالسعر بعد الخصم: ' + p + '\nقريباً هيتم تفعيل الدفع الإلكتروني!');}
+const titles = [
+  "الطباعة print", "المتغيرات", "أنواع البيانات",
+  "دمج النصوص f-string", "أدوات النصوص", "أدوات الأرقام round",
+  "العمليات الحسابية", "الزيادة والنقصان", "تحويل البيانات",
+  "أدوات المقارنة", "المساواة == و !=", "البوابات المنطقية",
+  "قاعدة لو (if)", "قاعدة (else)", "تعدد الاحتمالات elif",
+  "الشروط المتداخلة", "الشرط المختصر", "تطبيق نظام التقييم",
+  "القوائم Lists", "تعديل القوائم", "حذف وترتيب القوائم",
+  "المجموعات Tuples & Sets", "التكرار for و range", "التكرار while",
+  "الدوال def", "المعاملات Parameters", "إرجاع القيم return",
+  "القواميس Dictionaries", "التعديل على القواميس", "المشروع الختامي"
+];
+
+const done = JSON.parse(localStorage.getItem('py_completed_lessons') || '[]');
+const grid = document.getElementById('grid');
+
+titles.forEach((t, idx) => {
+  const id = idx + 1;
+  const isDone = done.includes(id);
+  const isOpen = id === 1 || done.includes(id - 1);
+  const cls = isDone ? 'done' : (isOpen ? 'open' : 'locked');
+  const icon = isDone ? '✅' : (isOpen ? '🔓' : '🔒');
+
+  grid.innerHTML += `
+    <a href="${isOpen ? 'lesson' + id + '.html' : 'javascript:void(0)'}"
+       onclick="${isOpen ? '' : `alert('🔒 خلص الدرس رقم ${id - 1} الأول عشان تفتح الدرس ده!')`}"
+       class="box ${cls}">
+      <span class="corner">${icon}</span>
+      <div class="num">${id}</div>
+      <div class="lbl">${t}</div>
+    </a>
+  `;
+
+  if (id % 6 === 0) {
+    const exNum = id / 6;
+    const exOpen = done.includes(id);
+    grid.innerHTML += `
+      <a href="${exOpen ? 'exam' + exNum + '.html' : 'javascript:void(0)'}"
+         onclick="${exOpen ? '' : `alert('🔒 خلص الدرس رقم ${id} الأول عشان تفتح الامتحان!')`}"
+         class="box exam ${exOpen ? '' : 'locked'}">
+        <div class="lbl">${exNum === 5 ? '🏆 الامتحان النهائي للكورس' : '📝 امتحان المرحلة ' + exNum}</div>
+        <span class="corner">${exOpen ? 'ابدأ ⬅️' : '🔒'}</span>
+      </a>
+    `;
+  }
+});
 </script>
 </body>
 </html>
