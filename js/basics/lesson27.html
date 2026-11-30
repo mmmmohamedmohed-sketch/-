@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الدرس 27: إرجاع نتيجة return | علمني شكراً</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#090d16;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;padding-bottom:85px}
+header{background:rgba(17,24,39,0.95);border-bottom:1px solid #1e293b;padding:12px 16px;position:sticky;top:0;z-index:50}
+.top-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.badge{background:rgba(16,185,129,0.15);color:#34d399;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:800}
+.l-name{font-size:13px;color:#94a3b8;font-weight:bold}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:#090d16;padding:4px;border-radius:12px;border:1px solid #1e293b}
+.t-btn{padding:9px 4px;border:none;border-radius:9px;background:transparent;color:#94a3b8;font-weight:800;font-size:12px;cursor:pointer}
+.t-btn.active{background:#1e293b;color:#fff}
+main{max-width:500px;margin:auto;padding:18px 16px}
+.view{display:none}.view.active{display:block}
+.card{background:#111827;border:1.5px solid #1e293b;border-radius:18px;padding:18px;margin-bottom:14px}
+h1{font-size:18px;font-weight:800;margin-bottom:10px;color:#fff}
+h3{font-size:14px;color:#fbbf24;margin:12px 0 6px}
+p{font-size:14px;color:#cbd5e1;line-height:1.65;margin-bottom:10px}
+.code-ex{background:#060910;border:1px solid #1e293b;border-radius:12px;padding:13px;font-family:monospace;font-size:13px;color:#38bdf8;direction:ltr;text-align:left;margin:8px 0;line-height:1.6}
+.res-tag{display:inline-block;background:rgba(16,185,129,0.12);color:#34d399;font-size:12px;padding:3px 10px;border-radius:6px;font-family:monospace;margin-bottom:8px}
+.rule{background:rgba(251,191,36,0.08);border-right:3px solid #fbbf24;padding:10px 12px;border-radius:8px;font-size:13px;color:#fde68a;line-height:1.7}
+.go-btn{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.task-box{background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);border-radius:14px;padding:14px;margin-bottom:12px}
+.task-box h2{font-size:14px;color:#38bdf8;margin-bottom:4px}
+.task-box p{font-size:13px;margin:0;color:#e2e8f0}
+textarea{width:100%;height:155px;background:#060910;color:#4ade80;border:1.5px solid #334155;border-radius:14px;padding:14px;font-family:monospace;font-size:14px;direction:ltr;text-align:left;outline:none;resize:none}
+textarea:focus{border-color:#10b981}
+.actions{display:flex;gap:8px;margin-top:10px}
+.btn-run{flex:2;padding:13px;border:none;border-radius:12px;background:#10b981;color:#052e16;font-weight:800;font-size:14px;cursor:pointer}
+.btn-help{flex:1.2;padding:13px 8px;border:1px solid rgba(251,191,36,0.4);border-radius:12px;background:rgba(251,191,36,0.12);color:#fbbf24;font-weight:800;font-size:12px;cursor:pointer}
+.btn-clr{padding:13px 12px;border:none;border-radius:12px;background:#1e293b;color:#94a3b8;font-weight:bold;font-size:12px;cursor:pointer}
+.console{background:#060910;border:1px solid #1e293b;border-radius:12px;padding:12px;margin-top:12px;font-family:monospace;font-size:13px;direction:ltr;text-align:left;min-height:48px;color:#e2e8f0;white-space:pre-wrap}
+.alert{margin-top:10px;padding:12px;border-radius:12px;font-size:13px;font-weight:bold;display:none;line-height:1.6}
+.alert.ok{background:rgba(16,185,129,0.15);color:#34d399;border:1px solid #10b981;display:block}
+.alert.err{background:rgba(239,68,68,0.15);color:#f87171;border:1px solid #ef4444;display:block}
+.next-lesson{display:none;margin-top:12px;text-align:center;background:#3b82f6;color:#fff;text-decoration:none;padding:14px;border-radius:12px;font-weight:800;font-size:15px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111827;border-top:1px solid #1e293b;display:flex;padding:8px 0 10px;z-index:99}
+nav a{flex:1;text-align:center;text-decoration:none;color:#94a3b8;font-size:12px;font-weight:bold;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav a span{font-size:24px;line-height:1}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top-row">
+    <span class="badge">الدرس 27 / 30</span>
+    <span class="l-name">إرجاع نتيجة return</span>
+  </div>
+  <div class="tabs">
+    <button class="t-btn active" id="b-rule" onclick="sw('rule')">📖 القاعدة</button>
+    <button class="t-btn" id="b-egy" onclick="sw('egy')">🇪🇬 بالمصري</button>
+    <button class="t-btn" id="b-code" onclick="sw('code')">💻 التطبيق</button>
+  </div>
+</header>
+
+<main>
+  <div class="view active" id="v-rule">
+    <div class="card">
+      <h1>إرجاع القيمة بـ return</h1>
+      <p>بدل ما الدالة تطبع الناتج جواها وخلاص، بنستخدم كلمة <b>return</b> عشان الدالة ترجعلنا النتيجة نخزنها في متغير ونستخدمها بعدين:</p>
+      <div class="code-ex">function sum(a, b) {<br>  return a + b;<br>}<br><br>let total = sum(4, 6);<br>console.log(total);</div>
+      <div class="rule">
+        📌 <b>قواعد مهمة:</b><br>
+        1. كلمة <b>return</b> بترجع النتيجة للمكان اللي نادى على الدالة.<br>
+        2. أول ما الدالة توصل لكلمة <b>return</b> بتوقف تنفيذ فوراً (أي سطر تحت <b>return</b> مش بيشتغل).<br>
+        3. تقدر تطبع الدالة مباشرة كدة: <b>console.log(sum(4, 6));</b>.
+      </div>
+    </div>
+    <button class="go-btn" onclick="sw('egy')">فهمني بالمصري أكتر ⬅️</button>
+  </div>
+
+  <div class="view" id="v-egy">
+    <div class="card">
+      <h1>يعني إيه الكلام ده بالبلدي؟</h1>
+      <p>تخيل إنك بعت أخوك السوبر ماركت يجيبلك حاجة: <b>console.log</b> معناها إنه اشترى الحاجة وفرّجك عليها في الشارع بس مجابهالكش! أما <b>return</b> معناها إنه <b>رجعلك بالحاجة في إيدك</b> عشان تستخدمها:</p>
+
+      <h3>1️⃣ مثال حساب الضريبة أو الخصم:</h3>
+      <div class="code-ex">function getPrice(price) {<br>  return price + 10;<br>}<br><br>let finalPrice = getPrice(90);<br>console.log(finalPrice);</div>
+      <span class="res-tag">النتيجة: 100</span>
+
+      <h3>2️⃣ ليه return مهمة جداً؟</h3>
+      <p>لأنك في البرامج الحقيقية بتحتاج تاخد ناتج دالة وتحطه جوه معادلة تانية أو تعرضه في زرار على الشاشة.</p>
+    </div>
+    <button class="go-btn" onclick="sw('code')">يلا نطبق بإيدينا ⚡</button>
+  </div>
+
+  <div class="view" id="v-code">
+    <div class="task-box">
+      <h2>🎯 المطلوب منك:</h2>
+      <p>اعمل دالة اسمها <b>multiply</b> بتاخد <b>(a, b)</b> وترجع <b>return a * b;</b>، وبعدين اطبع ناتج <b>multiply(3, 5)</b> بالـ <b>console.log</b>.</p>
+    </div>
+
+    <textarea id="editor" placeholder="// اكتب الكود هنا..."></textarea>
+
+    <div class="actions">
+      <button class="btn-run" onclick="check()">▶ تشغيل</button>
+      <button class="btn-help" id="helpBtn" onclick="toggleHelp()">💡 مساعدة</button>
+      <button class="btn-clr" onclick="clr()">مسح</button>
+    </div>
+
+    <div class="console" id="out">شاشة المخرجات...</div>
+    <div class="alert" id="msg"></div>
+    <a href="lesson28.html" class="next-lesson" id="nxt">الدرس التالي ⬅️</a>
+  </div>
+</main>
+
+<nav>
+  <a href="roadmap.html"><span>📚</span>الفهرس</a>
+  <a href="lessons.html"><span>🔙</span>رجوع</a>
+</nav>
+
+<script>
+let helpOn = false;
+const sol = 'function multiply(a, b) {\n  return a * b;\n}\nconsole.log(multiply(3, 5));';
+
+function sw(t){
+  ['rule','egy','code'].forEach(x=>{
+    document.getElementById('v-'+x).className='view'+(x===t?' active':'');
+    document.getElementById('b-'+x).className='t-btn'+(x===t?' active':'');
+  });
+}
+
+function toggleHelp(){
+  const ed = document.getElementById('editor'), btn = document.getElementById('helpBtn');
+  helpOn = !helpOn;
+  ed.value = helpOn ? sol : '';
+  btn.textContent = helpOn ? '🙈 إلغاء المساعدة' : '💡 مساعدة';
+}
+
+function explainError(c){
+  if(!c.includes('return')) return '⚠️ لازم تستخدم كلمة return جوه الدالة عشان ترجع النتيجة.';
+  return '⚠️ راجع كتابة function multiply(a, b) { return a * b; } وبعدها console.log(multiply(3, 5));';
+}
+
+function check(){
+  const c = document.getElementById('editor').value.trim();
+  const o = document.getElementById('out'), m = document.getElementById('msg'), n = document.getElementById('nxt');
+
+  if(!c){m.className='alert err';m.textContent='⚠️ المربع فاضي! اكتب الكود الأول.';return;}
+  if(helpOn){m.className='alert err';m.textContent='💡 دوس "إلغاء المساعدة" واكتب الكود بإيدك عشان يتحسبلك!';return;}
+
+  let l = [];
+  try{
+    new Function('console', c)({log:(...a)=>l.push(a.join(' '))});
+    o.textContent = l.join('\n') || '(تم التشغيل بدون طباعة)';
+    if(!c.includes('return')){
+      m.className='alert err';m.textContent='❌ لازم تستخدم كلمة return جوه الدالة بدل console.log جواها.';
+    } else if(l.some(x => x.trim() === '15')){
+      m.className='alert ok';m.textContent='🎉 يا وحش! فهمت return صح 100% واتفتحلك الدرس الـ 28.';
+      n.style.display='block';
+      let d=JSON.parse(localStorage.getItem('js_completed_lessons')||'[]');
+      if(!d.includes(27)){d.push(27);localStorage.setItem('js_completed_lessons',JSON.stringify(d));}
+    } else {
+      m.className='alert err';m.textContent='❌ الناتج لازم يطلع 15 لما تطبع console.log(multiply(3, 5));';
+    }
+  }catch(e){
+    o.textContent = '❌ خطأ في الكود';
+    m.className='alert err';
+    m.textContent = explainError(c);
+  }
+}
+
+function clr(){
+  helpOn = false;
+  document.getElementById('helpBtn').textContent = '💡 مساعدة';
+  document.getElementById('editor').value='';
+  document.getElementById('out').textContent='شاشة المخرجات...';
+  document.getElementById('msg').className='alert';
+}
+</script>
+</body>
+</html>
