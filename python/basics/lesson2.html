@@ -134,39 +134,9 @@ function toggleHelp(){
 }
 
 function explainError(c){
-  if(/let |const |var /.test(c)) return '⚠️ في بايثون مش بنكتب let أو const! اكتب score = 100 مباشرة.';
-  if(c.includes('"score"')) return '⚠️ متكتبش علامات تنصيص حوالين score جوه print! اكتب print(score) عشان يطبع قيمتها.';
+  if(/\blet\b|\bconst\b|\bvar\b/.test(c)) return '⚠️ في بايثون مش بنكتب let أو const! اكتب score = 100 مباشرة.';
+  if(c.includes('"score"')) return '⚠️ متكتبش علامات تنصيص حوالين score جوه print! اكتب print(score).';
   return '⚠️ راجع كتابة score = 100 وبعدها print(score)';
-}
-
-function runPy(code){
-  const lines = code.split('\n').map(x=>x.trim()).filter(x=>x && !x.startsWith('#'));
-  let vars = {}, out = [];
-  for(let line of lines){
-    if(/^(let|const|var)\s/.test(line)) throw new Error('SyntaxError');
-    const assign = line.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\s*=\s*(.+)$/);
-    if(assign){
-      let val = assign[2].trim();
-      if((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))){
-        vars[assign[1]] = val.slice(1,-1);
-      } else if(!isNaN(Number(val))){
-        vars[assign[1]] = Number(val);
-      } else throw new Error('ValueError');
-      continue;
-    }
-    const pr = line.match(/^print\((.*)\)$/);
-    if(pr){
-      let arg = pr[1].trim();
-      if((arg.startsWith('"') && arg.endsWith('"')) || (arg.startsWith("'") && arg.endsWith("'"))){
-        out.push(arg.slice(1,-1));
-      } else if(arg in vars){
-        out.push(String(vars[arg]));
-      } else throw new Error('NameError');
-      continue;
-    }
-    throw new Error('SyntaxError');
-  }
-  return out;
 }
 
 function check(){
@@ -176,8 +146,11 @@ function check(){
   if(!c){m.className='alert err';m.textContent='⚠️ المربع فاضي! اكتب الكود الأول.';return;}
   if(helpOn){m.className='alert err';m.textContent='💡 دوس "إلغاء المساعدة" واكتب الكود بإيدك عشان يتحسبلك!';return;}
 
+  let l = [];
   try{
-    const l = runPy(c);
+    if(/\blet\b|\bconst\b|\bvar\b/.test(c)) throw new Error();
+    const jsCode = c.replace(/\bprint\s*\(/g, 'console.log(');
+    new Function('console', jsCode)({log:(...a)=>l.push(a.join(' '))});
     o.textContent = l.join('\n') || '(تم التشغيل بدون طباعة)';
     if(!c.includes('score')){
       m.className='alert err';m.textContent='❌ اتأكد إنك سميت المتغير score.';
@@ -190,4 +163,19 @@ function check(){
       m.className='alert err';m.textContent='❌ اتأكد إن score = 100 وإنك بتطبعه بـ print(score).';
     }
   }catch(e){
-  
+    o.textContent = '❌ خطأ في الكود';
+    m.className='alert err';
+    m.textContent = explainError(c);
+  }
+}
+
+function clr(){
+  helpOn = false;
+  document.getElementById('helpBtn').textContent = '💡 مساعدة';
+  document.getElementById('editor').value='';
+  document.getElementById('out').textContent='شاشة المخرجات...';
+  document.getElementById('msg').className='alert';
+}
+</script>
+</body>
+</html>
