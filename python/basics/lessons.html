@@ -39,8 +39,8 @@ nav a span{font-size:25px;line-height:1}
 </main>
 
 <nav>
-  <a href="/python/basics/roadmap.html"><span>📚</span>الفهرس</a>
-  <a href="/python/basics/hub.html"><span>🔙</span>رجوع</a>
+  <a href="roadmap.html"><span>📚</span>الفهرس</a>
+  <a href="hub.html"><span>🔙</span>رجوع</a>
 </nav>
 
 <script>
@@ -60,32 +60,34 @@ const titles = [
 const done = JSON.parse(localStorage.getItem('py_completed_lessons') || '[]');
 const grid = document.getElementById('grid');
 
-titles.forEach(function(t, idx) {
+titles.forEach((t, idx) => {
   const id = idx + 1;
-  const isDone = done.indexOf(id) !== -1;
-  const isOpen = id === 1 || done.indexOf(id - 1) !== -1;
+  const isDone = done.includes(id);
+  const isOpen = id === 1 || done.includes(id - 1);
   const cls = isDone ? 'done' : (isOpen ? 'open' : 'locked');
   const icon = isDone ? '✅' : (isOpen ? '🔓' : '🔒');
-  const targetUrl = isOpen ? '/python/basics/lesson' + id + '.html' : 'javascript:void(0)';
-  const clickAttr = isOpen ? '' : 'onclick="alert(\'🔒 خلص الدرس رقم ' + (id - 1) + ' الأول!\')"';
 
-  grid.innerHTML += '<a href="' + targetUrl + '" ' + clickAttr + ' class="box ' + cls + '">' +
-    '<span class="corner">' + icon + '</span>' +
-    '<div class="num">' + id + '</div>' +
-    '<div class="lbl">' + t + '</div>' +
-  '</a>';
+  grid.innerHTML += `
+    <a href="${isOpen ? 'lesson' + id + '.html' : 'javascript:void(0)'}"
+       onclick="${isOpen ? '' : `alert('🔒 خلص الدرس رقم ${id - 1} الأول عشان تفتح الدرس ده!')`}"
+       class="box ${cls}">
+      <span class="corner">${icon}</span>
+      <div class="num">${id}</div>
+      <div class="lbl">${t}</div>
+    </a>
+  `;
 
   if (id % 6 === 0) {
     const exNum = id / 6;
-    const exOpen = done.indexOf(id) !== -1;
-    const exUrl = exOpen ? '/python/basics/exam' + exNum + '.html' : 'javascript:void(0)';
-    const exClick = exOpen ? '' : 'onclick="alert(\'🔒 خلص الدرس رقم ' + id + ' الأول!\')"';
-    const exTitle = exNum === 5 ? '🏆 الامتحان النهائي للكورس' : '📝 امتحان المرحلة ' + exNum;
-
-    grid.innerHTML += '<a href="' + exUrl + '" ' + exClick + ' class="box exam ' + (exOpen ? '' : 'locked') + '">' +
-      '<div class="lbl">' + exTitle + '</div>' +
-      '<span class="corner">' + (exOpen ? 'ابدأ ⬅️' : '🔒') + '</span>' +
-    '</a>';
+    const exOpen = done.includes(id);
+    grid.innerHTML += `
+      <a href="${exOpen ? 'exam' + exNum + '.html' : 'javascript:void(0)'}"
+         onclick="${exOpen ? '' : `alert('🔒 خلص الدرس رقم ${id} الأول عشان تفتح الامتحان!')`}"
+         class="box exam ${exOpen ? '' : 'locked'}">
+        <div class="lbl">${exNum === 5 ? '🏆 الامتحان النهائي للكورس' : '📝 امتحان المرحلة ' + exNum}</div>
+        <span class="corner">${exOpen ? 'ابدأ ⬅️' : '🔒'}</span>
+      </a>
+    `;
   }
 });
 </script>
