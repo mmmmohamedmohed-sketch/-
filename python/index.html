@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python | علمني شكراً</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#090d16;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;padding-bottom:88px}
+header{background:rgba(17,24,39,0.95);border-bottom:1px solid #1e293b;padding:14px 18px;display:flex;justify-content:center;align-items:center;position:sticky;top:0;z-index:50}
+.logo{font-weight:800;color:#fbbf24;font-size:19px;display:flex;align-items:center;gap:8px}
+main{max-width:500px;margin:auto;padding:22px 16px}
+.tab{display:none}.tab.active{display:block}
+.sec-title{font-size:19px;font-weight:800;margin-bottom:16px;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#111827;border:1.5px solid #1e293b;border-radius:18px;padding:18px 12px;text-align:center;text-decoration:none;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;min-height:200px;position:relative;cursor:pointer}
+.card.free{border-color:#10b981;background:linear-gradient(160deg,#064e3b 0%,#111827 80%)}
+.card.vip{border-color:#f59e0b;background:linear-gradient(160deg,#451a03 0%,#111827 85%)}
+.badge-top{position:absolute;top:10px;left:10px;background:#ef4444;color:#fff;font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px}
+.vip .badge-top{background:#f59e0b;color:#090d16}
+.ico{font-size:36px;margin-top:10px}
+.card h3{font-size:14px;font-weight:800;line-height:1.4}
+.price-box{display:flex;flex-direction:column;align-items:center;gap:2px}
+.old-p{font-size:11px;color:#94a3b8;text-decoration:line-through}
+.new-p{font-size:13px;font-weight:800;color:#fbbf24;background:rgba(251,191,36,0.12);padding:4px 12px;border-radius:20px;border:1px solid rgba(251,191,36,0.3)}
+.free .new-p{background:#10b981;color:#052e16;border:none}
+.vip .new-p{background:#f59e0b;color:#090d16;border:none}
+.sup-row{background:#111827;border:1.5px solid #1e293b;border-radius:16px;padding:16px;display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:#fff;margin-bottom:12px}
+.sup-right{display:flex;align-items:center;gap:12px}
+.ico-box{width:46px;height:46px;background:#1e293b;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.sup-pill{font-size:11px;padding:5px 12px;border-radius:20px;font-weight:bold;background:#1e293b;color:#38bdf8}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111827;border-top:1px solid #1e293b;display:flex;padding:8px 0 10px;z-index:99}
+nav a{flex:1;text-align:center;text-decoration:none;color:#94a3b8;font-size:12px;font-weight:bold;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav a span{font-size:25px;line-height:1}
+nav a.active{color:#10b981}
+</style>
+</head>
+<body>
+
+<header><div class="logo"><span>🐍</span> مسار Python</div></header>
+
+<main>
+  <div class="tab active" id="t-courses">
+    <h2 class="sec-title">اختار الكورس المناسب ليك</h2>
+    <div class="grid">
+      <a href="basics/hub.html" class="card free">
+        <div class="ico">🎯</div>
+        <h3>1. كورس التأسيس</h3>
+        <div class="price-box"><span class="old-p">100 ج.م</span><span class="new-p">مجاني 🎁</span></div>
+      </a>
+
+      <div class="card" onclick="buy('البيانات والملفات (Data)', '130 ج.م')">
+        <span class="badge-top">خصم 35%</span>
+        <div class="ico">📊</div>
+        <h3>2. البيانات والملفات</h3>
+        <div class="price-box"><span class="old-p">200 ج.م</span><span class="new-p">130 ج.م 🔒</span></div>
+      </div>
+
+      <div class="card" onclick="buy('الأتمتة والمشاريع الكاملة', '200 ج.م')">
+        <span class="badge-top">خصم 55%</span>
+        <div class="ico">🤖</div>
+        <h3>3. الأتمتة والمشاريع</h3>
+        <div class="price-box"><span class="old-p">450 ج.م</span><span class="new-p">200 ج.م 🔒</span></div>
+      </div>
+
+      <div class="card vip" onclick="buy('باقة Python الكاملة', '250 ج.م')">
+        <span class="badge-top">وفر 400 ج.م 🔥</span>
+        <div class="ico">👑</div>
+        <h3>4. البايثون كاملة (الشاملة)</h3>
+        <div class="price-box"><span class="old-p">650 ج.م</span><span class="new-p">250 ج.م 🔒</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab" id="t-support">
+    <h2 class="sec-title">الدعم والتواصل</h2>
+    <a href="https://wa.me" target="_blank" class="sup-row">
+      <div class="sup-right"><div class="ico-box">📱</div><div><h3 style="font-size:15px">واتساب المطور</h3><p style="font-size:12px;color:#94a3b8">01013993224</p></div></div>
+      <span class="sup-pill">مراسلة</span>
+    </a>
+    <a href="#" onclick="alert('حط رابط قناة الواتساب')" class="sup-row">
+      <div class="sup-right"><div class="ico-box">📢</div><div><h3 style="font-size:15px">قناة الواتساب</h3><p style="font-size:12px;color:#94a3b8">تحديثات المنصة</p></div></div>
+      <span class="sup-pill">انضمام</span>
+    </a>
+    <a href="#" onclick="alert('حط رابط التليجرام')" class="sup-row">
+      <div class="sup-right"><div class="ico-box">✈️</div><div><h3 style="font-size:15px">قناة التليجرام</h3><p style="font-size:12px;color:#94a3b8">الملخصات والملفات</p></div></div>
+      <span class="sup-pill">انضمام</span>
+    </a>
+  </div>
+</main>
+
+<nav>
+  <a href="javascript:void(0)" class="active" id="n-courses" onclick="go('courses')"><span>📚</span>الكورسات</a>
+  <a href="javascript:void(0)" id="n-support" onclick="go('support')"><span>💬</span>الدعم</a>
+  <a href="../index.html"><span>🔙</span>رجوع</a>
+</nav>
+
+<script>
+function go(t){
+  ['courses','support'].forEach(x=>{
+    document.getElementById('t-'+x).style.display=(x===t?'block':'none');
+    document.getElementById('n-'+x).className=(x===t?'active':'');
+  });
+}
+function buy(n,p){alert('🔒 ' + n + '\nالسعر بعد الخصم: ' + p + '\nقريباً هيتم تفعيل الدفع الإلكتروني!');}
+</script>
+</body>
+</html>
