@@ -25,10 +25,6 @@ main{max-width:500px;margin:auto;padding:22px 16px}
 .new-p{font-size:13px;font-weight:800;color:#fbbf24;background:rgba(251,191,36,0.12);padding:4px 12px;border-radius:20px;border:1px solid rgba(251,191,36,0.3)}
 .free .new-p{background:#10b981;color:#052e16;border:none}
 .vip .new-p{background:#f59e0b;color:#090d16;border:none}
-.sup-row{background:#111827;border:1.5px solid #1e293b;border-radius:16px;padding:16px;display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:#fff;margin-bottom:12px}
-.sup-right{display:flex;align-items:center;gap:12px}
-.ico-box{width:46px;height:46px;background:#1e293b;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px}
-.sup-pill{font-size:11px;padding:5px 12px;border-radius:20px;font-weight:bold;background:#1e293b;color:#38bdf8}
 nav{position:fixed;bottom:0;left:0;right:0;background:#111827;border-top:1px solid #1e293b;display:flex;padding:8px 0 10px;z-index:99}
 nav a{flex:1;text-align:center;text-decoration:none;color:#94a3b8;font-size:12px;font-weight:bold;display:flex;flex-direction:column;align-items:center;gap:3px}
 nav a span{font-size:25px;line-height:1}
@@ -49,17 +45,17 @@ nav a.active{color:#10b981}
         <div class="price-box"><span class="old-p">100 ج.م</span><span class="new-p">مجاني 🎁</span></div>
       </a>
 
-      <div class="card" onclick="buy('البيانات والملفات (Data)', '130 ج.م')">
+      <div class="card" onclick="buy('هياكل البيانات والـ OOP', '130 ج.م')">
         <span class="badge-top">خصم 35%</span>
-        <div class="ico">📊</div>
-        <h3>2. البيانات والملفات</h3>
+        <div class="ico">🧠</div>
+        <h3>2. البيانات والـ OOP</h3>
         <div class="price-box"><span class="old-p">200 ج.م</span><span class="new-p">130 ج.م 🔒</span></div>
       </div>
 
-      <div class="card" onclick="buy('الأتمتة والمشاريع الكاملة', '200 ج.م')">
+      <div class="card" onclick="buy('الأتمتة والذكاء الاصطناعي', '200 ج.م')">
         <span class="badge-top">خصم 55%</span>
         <div class="ico">🤖</div>
-        <h3>3. الأتمتة والمشاريع</h3>
+        <h3>3. الأتمتة والـ AI</h3>
         <div class="price-box"><span class="old-p">450 ج.م</span><span class="new-p">200 ج.م 🔒</span></div>
       </div>
 
@@ -71,37 +67,14 @@ nav a.active{color:#10b981}
       </div>
     </div>
   </div>
-
-  <div class="tab" id="t-support">
-    <h2 class="sec-title">الدعم والتواصل</h2>
-    <a href="https://wa.me" target="_blank" class="sup-row">
-      <div class="sup-right"><div class="ico-box">📱</div><div><h3 style="font-size:15px">واتساب المطور</h3><p style="font-size:12px;color:#94a3b8">01013993224</p></div></div>
-      <span class="sup-pill">مراسلة</span>
-    </a>
-    <a href="#" onclick="alert('حط رابط قناة الواتساب')" class="sup-row">
-      <div class="sup-right"><div class="ico-box">📢</div><div><h3 style="font-size:15px">قناة الواتساب</h3><p style="font-size:12px;color:#94a3b8">تحديثات المنصة</p></div></div>
-      <span class="sup-pill">انضمام</span>
-    </a>
-    <a href="#" onclick="alert('حط رابط التليجرام')" class="sup-row">
-      <div class="sup-right"><div class="ico-box">✈️</div><div><h3 style="font-size:15px">قناة التليجرام</h3><p style="font-size:12px;color:#94a3b8">الملخصات والملفات</p></div></div>
-      <span class="sup-pill">انضمام</span>
-    </a>
-  </div>
 </main>
 
 <nav>
-  <a href="javascript:void(0)" class="active" id="n-courses" onclick="go('courses')"><span>📚</span>الكورسات</a>
-  <a href="javascript:void(0)" id="n-support" onclick="go('support')"><span>💬</span>الدعم</a>
+  <a href="javascript:void(0)" class="active"><span>📚</span>الكورسات</a>
   <a href="../index.html"><span>🔙</span>رجوع</a>
 </nav>
 
 <script>
-function go(t){
-  ['courses','support'].forEach(x=>{
-    document.getElementById('t-'+x).style.display=(x===t?'block':'none');
-    document.getElementById('n-'+x).className=(x===t?'active':'');
-  });
-}
 function buy(n,p){alert('🔒 ' + n + '\nالسعر بعد الخصم: ' + p + '\nقريباً هيتم تفعيل الدفع الإلكتروني!');}
 </script>
 </body>
