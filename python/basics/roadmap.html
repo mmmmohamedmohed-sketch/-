@@ -14,7 +14,7 @@ main{max-width:500px;margin:auto;padding:18px 16px;display:flex;flex-direction:c
 .item{background:#111827;border:1.5px solid #1e293b;border-radius:14px;padding:14px 16px;text-decoration:none;color:#fff;display:flex;justify-content:space-between;align-items:center}
 .item.unlocked{border-color:#38bdf8;background:linear-gradient(135deg,#131c31,#111827)}
 .item.done{border-color:#10b981;background:#0d1917}
-.item.locked{opacity:0.5}
+.item.locked{opacity:0.5;cursor:not-allowed}
 .i-right{display:flex;align-items:center;gap:12px}
 .i-num{width:32px;height:32px;border-radius:10px;background:#1e293b;color:#94a3b8;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .item.unlocked .i-num{background:#38bdf8;color:#090d16}
@@ -42,75 +42,69 @@ nav a span{font-size:25px;line-height:1}
 </nav>
 
 <script>
-var plan = [
-  { type: 'label', text: 'المرحلة 1 • البداية والنصوص' },
-  { id: 1, title: 'الطباعة وقواعد الكتابة print', url: 'lesson1.html' },
+const plan = [
+  { type: 'label', text: 'المرحلة 1 • الأساسيات الأولى' },
+  { id: 1, title: 'الطباعة وقواعد الكتابة (print)', url: 'lesson1.html' },
   { id: 2, title: 'المتغيرات وقواعد تسميتها', url: 'lesson2.html' },
-  { id: 3, title: 'أنواع البيانات الأساسية str, int, bool', url: 'lesson3.html' },
+  { id: 3, title: 'أنواع البيانات الأساسية (str, int, bool)', url: 'lesson3.html' },
   { id: 4, title: 'دمج النصوص والـ f-string', url: 'lesson4.html' },
   { id: 5, title: 'أدوات التعامل مع النصوص', url: 'lesson5.html' },
-  { id: 6, title: 'أدوات الأرقام والتقريب round و abs', url: 'lesson6.html' },
+  { id: 6, title: 'أدوات الأرقام والتقريب (round و abs)', url: 'lesson6.html' },
   { type: 'exam', req: 6, title: '📝 امتحان المرحلة الأولى', url: 'exam1.html' },
 
-  { type: 'label', text: 'المرحلة 2 • العمليات والمنطق' },
+  { type: 'label', text: 'المرحلة 2 • الحسابات والمنطق' },
   { id: 7, title: 'العمليات الحسابية والأس وباقي القسمة', url: 'lesson7.html' },
-  { id: 8, title: 'الزيادة والنقصان المختصر += و -=', url: 'lesson8.html' },
-  { id: 9, title: 'تحويل البيانات int و str و float', url: 'lesson9.html' },
-  { id: 10, title: 'أدوات المقارنة أكبر وأصغر', url: 'lesson10.html' },
-  { id: 11, title: 'المساواة والاختلاف == و !=', url: 'lesson11.html' },
-  { id: 12, title: 'البوابات المنطقية and و or و not', url: 'lesson12.html' },
+  { id: 8, title: 'الزيادة والنقصان المختصر (+= و -=)', url: 'lesson8.html' },
+  { id: 9, title: 'تحويل البيانات (int و str و float)', url: 'lesson9.html' },
+  { id: 10, title: 'أدوات المقارنة (أكبر وأصغر)', url: 'lesson10.html' },
+  { id: 11, title: 'المساواة والاختلاف (== و !=)', url: 'lesson11.html' },
+  { id: 12, title: 'البوابات المنطقية (and و or و not)', url: 'lesson12.html' },
   { type: 'exam', req: 12, title: '📝 امتحان المرحلة التانية', url: 'exam2.html' },
 
-  { type: 'label', text: 'المرحلة 3 • اتخاذ القرارات والشروط' },
-  { id: 13, title: 'قاعدة لو if والمسافات البادئة', url: 'lesson13.html' },
-  { id: 14, title: 'لو محصلش اعمل كذا else', url: 'lesson14.html' },
-  { id: 15, title: 'تعدد الاحتمالات elif', url: 'lesson15.html' },
-  { id: 16, title: 'الشروط المتداخلة Nested if', url: 'lesson16.html' },
+  { type: 'label', text: 'المرحلة 3 • اتخاذ القرارات (الشروط)' },
+  { id: 13, title: 'قاعدة لو (if) والمسافات البادئة', url: 'lesson13.html' },
+  { id: 14, title: 'لو محصلش اعمل كذا (else)', url: 'lesson14.html' },
+  { id: 15, title: 'تعدد الاحتمالات (elif)', url: 'lesson15.html' },
+  { id: 16, title: 'الشروط المتداخلة (Nested if)', url: 'lesson16.html' },
   { id: 17, title: 'الشرط المختصر في سطر واحد', url: 'lesson17.html' },
-  { id: 18, title: 'تطبيق عملي: نظام تقييم الدرجات', url: 'lesson18.html' },
+  { id: 18, title: 'قاعدة match للحالات الكتيرة', url: 'lesson18.html' },
   { type: 'exam', req: 18, title: '📝 امتحان المرحلة التالتة', url: 'exam3.html' },
 
-  { type: 'label', text: 'المرحلة 4 • القوائم والحلقات التكرارية' },
-  { id: 19, title: 'القوائم Lists والوصول للعناصر', url: 'lesson19.html' },
-  { id: 20, title: 'تعديل وإضافة العناصر append و insert', url: 'lesson20.html' },
-  { id: 21, title: 'حذف وترتيب العناصر remove و sort', url: 'lesson21.html' },
-  { id: 22, title: 'المجموعات الثابتة والفريدة Tuples & Sets', url: 'lesson22.html' },
-  { id: 23, title: 'التكرار الذكي for و range', url: 'lesson23.html' },
-  { id: 24, title: 'التكرار الشرطي while وإيقاف التكرار', url: 'lesson24.html' },
+  { type: 'label', text: 'المرحلة 4 • التكرار (Loops)' },
+  { id: 19, title: 'يعني إيه تكرار وليه بنحتاجه؟', url: 'lesson19.html' },
+  { id: 20, title: 'حلقة التكرار (for) ودالة range', url: 'lesson20.html' },
+  { id: 21, title: 'تطبيقات عملية على for و range', url: 'lesson21.html' },
+  { id: 22, title: 'حلقة التكرار الشرطية (while)', url: 'lesson22.html' },
+  { id: 23, title: 'العد التنازلي والمجموع في الحلقات', url: 'lesson23.html' },
+  { id: 24, title: 'الفرامل والتخطي (break و continue)', url: 'lesson24.html' },
   { type: 'exam', req: 24, title: '📝 امتحان المرحلة الرابعة', url: 'exam4.html' },
 
-  { type: 'label', text: 'المرحلة 5 • الدوال والقواميس' },
-  { id: 25, title: 'بناء الدوال def واستدعاؤها', url: 'lesson25.html' },
-  { id: 26, title: 'تمرير البيانات للدوال Parameters', url: 'lesson26.html' },
-  { id: 27, title: 'إرجاع النواتج return', url: 'lesson27.html' },
-  { id: 28, title: 'القواميس Dictionaries وتخزين البيانات', url: 'lesson28.html' },
-  { id: 29, title: 'تعديل وحذف بيانات القاموس', url: 'lesson29.html' },
-  { id: 30, title: 'المشروع الختامي: نظام إدارة طلاب', url: 'lesson30.html' },
+  { type: 'label', text: 'المرحلة 5 • الدوال وبناء البرامج' },
+  { id: 25, title: 'إنشاء الدوال بكلمة (def)', url: 'lesson25.html' },
+  { id: 26, title: 'إرسال بيانات للدالة (Parameters)', url: 'lesson26.html' },
+  { id: 27, title: 'إرجاع نتيجة من الدالة (return)', url: 'lesson27.html' },
+  { id: 28, title: 'نطاق المتغيرات (Scope)', url: 'lesson28.html' },
+  { id: 29, title: 'الدوال المختصرة (Lambda)', url: 'lesson29.html' },
+  { id: 30, title: 'المشروع الختامي لكورس التأسيس', url: 'lesson30.html' },
   { type: 'exam', req: 30, title: '🏆 الامتحان النهائي لكورس التأسيس', url: 'exam5.html' }
 ];
 
-var done = JSON.parse(localStorage.getItem('py_completed_lessons') || '[]');
-var box = document.getElementById('roadmap');
-var html = '';
+const done = JSON.parse(localStorage.getItem('py_completed_lessons') || '[]');
+const box = document.getElementById('roadmap');
 
-for (var i = 0; i < plan.length; i++) {
-  var step = plan[i];
+plan.forEach(step => {
   if (step.type === 'label') {
-    html += '<div class="sec-label">' + step.text + '</div>';
+    box.innerHTML += `<div class="sec-label">${step.text}</div>`;
   } else if (step.type === 'exam') {
-    var isOpen = done.indexOf(step.req) !== -1;
-    var exHref = isOpen ? step.url : ('javascript:alert("خلص الدرس رقم ' + step.req + ' الأول!")');
-    html += '<a href=\'' + exHref + '\' class="exam ' + (isOpen ? '' : 'locked') + '"><span>' + step.title + '</span><span>' + (isOpen ? 'ابدأ ⬅️' : '🔒') + '</span></a>';
+    const isOpen = done.includes(step.req);
+    box.innerHTML += `<a href="${isOpen ? step.url : 'javascript:void(0)'}" onclick="${isOpen ? '' : `alert('🔒 خلص الدرس رقم ${step.req} الأول!')`}" class="exam ${isOpen ? '' : 'locked'}"><span>${step.title}</span><span>${isOpen ? 'ابدأ ⬅️' : '🔒'}</span></a>`;
   } else {
-    var isDone = done.indexOf(step.id) !== -1;
-    var isUnlocked = (step.id === 1) || (done.indexOf(step.id - 1) !== -1);
-    var state = isDone ? 'done' : (isUnlocked ? 'unlocked' : 'locked');
-    var lHref = isUnlocked ? step.url : ('javascript:alert("خلص الدرس رقم ' + (step.id - 1) + ' الأول!")');
-    html += '<a href=\'' + lHref + '\' class="item ' + state + '"><div class="i-right"><span class="i-num">' + (isDone ? '✓' : step.id) + '</span><span class="i-title">' + step.title + '</span></div><span class="i-status">' + (isDone ? 'مكتمل ✅' : (isUnlocked ? 'ابدأ ⬅️' : '🔒')) + '</span></a>';
+    const isDone = done.includes(step.id);
+    const isUnlocked = step.id === 1 || done.includes(step.id - 1);
+    const state = isDone ? 'done' : (isUnlocked ? 'unlocked' : 'locked');
+    box.innerHTML += `<a href="${isUnlocked ? step.url : 'javascript:void(0)'}" onclick="${isUnlocked ? '' : `alert('🔒 خلص الدرس رقم ${step.id - 1} الأول!')`}" class="item ${state}"><div class="i-right"><span class="i-num">${isDone ? '✓' : step.id}</span><span class="i-title">${step.title}</span></div><span class="i-status">${isDone ? 'مكتمل ✅' : (isUnlocked ? 'ابدأ ⬅️' : '🔒')}</span></a>`;
   }
-}
-
-box.innerHTML = html;
+});
 </script>
 </body>
 </html>
