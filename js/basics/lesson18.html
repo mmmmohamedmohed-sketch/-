@@ -3,35 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>امتحان المرحلة الثالثة | علمني شكراً</title>
+<title>الدرس 18: قاعدة Switch | علمني شكراً</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:#090d16;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;padding-bottom:88px}
+body{background:#090d16;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;padding-bottom:85px}
 header{background:rgba(17,24,39,0.95);border-bottom:1px solid #1e293b;padding:12px 16px;position:sticky;top:0;z-index:50}
-.top-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.title{font-size:15px;font-weight:800;color:#fbbf24}
-.counter{font-size:12px;font-weight:800;color:#38bdf8;background:rgba(56,189,248,0.12);padding:3px 10px;border-radius:12px}
-.prog-bg{width:100%;height:7px;background:#1e293b;border-radius:10px;overflow:hidden}
-.prog-fill{height:100%;background:linear-gradient(90deg,#f59e0b,#10b981);width:10%;transition:0.3s}
-main{max-width:500px;margin:auto;padding:20px 16px}
-.card{background:#111827;border:1.5px solid #1e293b;border-radius:20px;padding:20px}
-.lvl{display:inline-block;font-size:11px;font-weight:800;padding:4px 10px;border-radius:8px;margin-bottom:12px}
-.lvl.easy{background:rgba(16,185,129,0.15);color:#34d399}
-.lvl.med{background:rgba(251,191,36,0.15);color:#fbbf24}
-.lvl.hard{background:rgba(239,68,68,0.15);color:#f87171}
-.q-txt{font-size:16px;font-weight:800;color:#fff;line-height:1.6;margin-bottom:14px}
-.code-blk{background:#060910;border:1px solid #1e293b;border-radius:12px;padding:13px;font-family:monospace;font-size:14px;color:#38bdf8;direction:ltr;text-align:left;margin-bottom:14px;line-height:1.5}
-.opt{display:block;width:100%;text-align:right;background:#090d16;border:1.5px solid #1e293b;border-radius:14px;padding:14px;margin-bottom:10px;font-size:14px;color:#e2e8f0;font-weight:700;cursor:pointer;transition:0.15s}
-.opt:active{transform:scale(0.98);border-color:#38bdf8;background:rgba(56,189,248,0.12)}
-.opt.ltr{direction:ltr;text-align:left;font-family:monospace}
-textarea{width:100%;height:135px;background:#060910;color:#4ade80;border:1.5px solid #334155;border-radius:14px;padding:14px;font-family:monospace;font-size:14px;direction:ltr;text-align:left;outline:none;resize:none;margin-bottom:12px}
-.btn-next{width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(135deg,#10b981,#059669);color:#052e16;font-weight:900;font-size:15px;cursor:pointer}
-.res-card{text-align:center;padding:26px 18px}
-.score-circle{width:105px;height:105px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;border:4px solid}
-.msg-title{font-size:19px;font-weight:900;margin-bottom:8px}
-.msg-sub{font-size:14px;color:#cbd5e1;line-height:1.6;margin-bottom:20px}
-.action-btn{display:block;width:100%;padding:15px;border:none;border-radius:14px;font-weight:900;font-size:15px;text-decoration:none;cursor:pointer;margin-bottom:10px}
-.saved-note{font-size:12px;color:#64748b;margin-top:8px}
+.top-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.badge{background:rgba(16,185,129,0.15);color:#34d399;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:800}
+.l-name{font-size:13px;color:#94a3b8;font-weight:bold}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:#090d16;padding:4px;border-radius:12px;border:1px solid #1e293b}
+.t-btn{padding:9px 4px;border:none;border-radius:9px;background:transparent;color:#94a3b8;font-weight:800;font-size:12px;cursor:pointer}
+.t-btn.active{background:#1e293b;color:#fff}
+main{max-width:500px;margin:auto;padding:18px 16px}
+.view{display:none}.view.active{display:block}
+.card{background:#111827;border:1.5px solid #1e293b;border-radius:18px;padding:18px;margin-bottom:14px}
+h1{font-size:18px;font-weight:800;margin-bottom:10px;color:#fff}
+h3{font-size:14px;color:#fbbf24;margin:12px 0 6px}
+p{font-size:14px;color:#cbd5e1;line-height:1.65;margin-bottom:10px}
+.code-ex{background:#060910;border:1px solid #1e293b;border-radius:12px;padding:13px;font-family:monospace;font-size:13px;color:#38bdf8;direction:ltr;text-align:left;margin:8px 0;line-height:1.6}
+.res-tag{display:inline-block;background:rgba(16,185,129,0.12);color:#34d399;font-size:12px;padding:3px 10px;border-radius:6px;font-family:monospace;margin-bottom:8px}
+.rule{background:rgba(251,191,36,0.08);border-right:3px solid #fbbf24;padding:10px 12px;border-radius:8px;font-size:13px;color:#fde68a;line-height:1.7}
+.go-btn{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.task-box{background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);border-radius:14px;padding:14px;margin-bottom:12px}
+.task-box h2{font-size:14px;color:#38bdf8;margin-bottom:4px}
+.task-box p{font-size:13px;margin:0;color:#e2e8f0}
+textarea{width:100%;height:195px;background:#060910;color:#4ade80;border:1.5px solid #334155;border-radius:14px;padding:14px;font-family:monospace;font-size:14px;direction:ltr;text-align:left;outline:none;resize:none}
+textarea:focus{border-color:#10b981}
+.actions{display:flex;gap:8px;margin-top:10px}
+.btn-run{flex:2;padding:13px;border:none;border-radius:12px;background:#10b981;color:#052e16;font-weight:800;font-size:14px;cursor:pointer}
+.btn-help{flex:1.2;padding:13px 8px;border:1px solid rgba(251,191,36,0.4);border-radius:12px;background:rgba(251,191,36,0.12);color:#fbbf24;font-weight:800;font-size:12px;cursor:pointer}
+.btn-clr{padding:13px 12px;border:none;border-radius:12px;background:#1e293b;color:#94a3b8;font-weight:bold;font-size:12px;cursor:pointer}
+.console{background:#060910;border:1px solid #1e293b;border-radius:12px;padding:12px;margin-top:12px;font-family:monospace;font-size:13px;direction:ltr;text-align:left;min-height:48px;color:#e2e8f0;white-space:pre-wrap}
+.alert{margin-top:10px;padding:12px;border-radius:12px;font-size:13px;font-weight:bold;display:none;line-height:1.6}
+.alert.ok{background:rgba(16,185,129,0.15);color:#34d399;border:1px solid #10b981;display:block}
+.alert.err{background:rgba(239,68,68,0.15);color:#f87171;border:1px solid #ef4444;display:block}
+.next-lesson{display:none;margin-top:12px;text-align:center;background:#f59e0b;color:#090d16;text-decoration:none;padding:14px;border-radius:12px;font-weight:800;font-size:15px}
 nav{position:fixed;bottom:0;left:0;right:0;background:#111827;border-top:1px solid #1e293b;display:flex;padding:8px 0 10px;z-index:99}
 nav a{flex:1;text-align:center;text-decoration:none;color:#94a3b8;font-size:12px;font-weight:bold;display:flex;flex-direction:column;align-items:center;gap:3px}
 nav a span{font-size:24px;line-height:1}
@@ -41,13 +47,66 @@ nav a span{font-size:24px;line-height:1}
 
 <header>
   <div class="top-row">
-    <span class="title">📝 امتحان المرحلة الثالثة</span>
-    <span class="counter" id="cnt">سؤال 1 / 10</span>
+    <span class="badge">الدرس 18 / 30</span>
+    <span class="l-name">قاعدة Switch</span>
   </div>
-  <div class="prog-bg"><div class="prog-fill" id="bar"></div></div>
+  <div class="tabs">
+    <button class="t-btn active" id="b-rule" onclick="sw('rule')">📖 القاعدة</button>
+    <button class="t-btn" id="b-egy" onclick="sw('egy')">🇪🇬 بالمصري</button>
+    <button class="t-btn" id="b-code" onclick="sw('code')">💻 التطبيق</button>
+  </div>
 </header>
 
-<main id="stage"></main>
+<main>
+  <div class="view active" id="v-rule">
+    <div class="card">
+      <h1>الاختيار المتعدد بـ Switch</h1>
+      <p>لما تقارن متغير واحد بقيم ثابتة كتيرة (زي أيام الأسبوع أو أرقام القائمة)، بنستخدم <b>switch</b> عشان الكود يكون منظم أكتر من <b>else if</b>:</p>
+      <div class="code-ex">switch (المتغير) {<br>  case 1:<br>    // كود 1<br>    break;<br>  default:<br>    // لو مفيش حالة طابقت<br>}</div>
+      <div class="rule">
+        📌 <b>قواعد مهمة:</b><br>
+        1. كل حالة بتبدأ بكلمة <b>case</b> وبعدها القيمة وبعدها نقطتين <b>:</b>.<br>
+        2. كلمة <b>break;</b> ضرورية عشان توقف الكود وميكملش على باقي الحالات.<br>
+        3. كلمة <b>default:</b> بتشتغل زي <b>else</b> لو مفيش ولا <b>case</b> طابقت.
+      </div>
+    </div>
+    <button class="go-btn" onclick="sw('egy')">فهمني بالمصري أكتر ⬅️</button>
+  </div>
+
+  <div class="view" id="v-egy">
+    <div class="card">
+      <h1>يعني إيه الكلام ده بالبلدي؟</h1>
+      <p>تخيل إنك بتكلم خدمة العملاء والرد الآلي بيقولك: <b>"اضغط 1 للعربي، اضغط 2 للإنجليزي"</b>.. هو ده بالظبط شغل <b>switch</b>:</p>
+
+      <h3>1️⃣ مثال اختيار اللغة:</h3>
+      <div class="code-ex">let lang = 1;<br><br>switch (lang) {<br>  case 1:<br>    console.log("عربي");<br>    break;<br>  case 2:<br>    console.log("English");<br>    break;<br>  default:<br>    console.log("اختيار خطأ");<br>}</div>
+      <span class="res-tag">النتيجة: عربي</span>
+
+      <h3>2️⃣ ليه بنحط break؟</h3>
+      <p>عشان لو نسيت <b>break;</b> الكود هينفذ <b>case 1</b> وهينزل ينفذ <b>case 2</b> وراها غصب عنه!</p>
+    </div>
+    <button class="go-btn" onclick="sw('code')">يلا نطبق بإيدينا ⚡</button>
+  </div>
+
+  <div class="view" id="v-code">
+    <div class="task-box">
+      <h2>🎯 المطلوب منك:</h2>
+      <p>عرّف <b>day = 1</b>، واعمل <b>switch (day)</b> فيها <b>case 1:</b> تطبع <b>"السبت"</b> وبعدها <b>break;</b> و <b>default:</b> تطبع <b>"يوم آخر"</b>.</p>
+    </div>
+
+    <textarea id="editor" placeholder="// اكتب الكود هنا..."></textarea>
+
+    <div class="actions">
+      <button class="btn-run" onclick="check()">▶ تشغيل</button>
+      <button class="btn-help" id="helpBtn" onclick="toggleHelp()">💡 مساعدة</button>
+      <button class="btn-clr" onclick="clr()">مسح</button>
+    </div>
+
+    <div class="console" id="out">شاشة المخرجات...</div>
+    <div class="alert" id="msg"></div>
+    <a href="exam3.html" class="next-lesson" id="nxt">📝 ابدأ امتحان المرحلة الثالثة ⬅️</a>
+  </div>
+</main>
 
 <nav>
   <a href="roadmap.html"><span>📚</span>الفهرس</a>
@@ -55,101 +114,66 @@ nav a span{font-size:24px;line-height:1}
 </nav>
 
 <script>
-const questions = [
-  { type:'mcq', lvl:'easy', lvlTxt:'🟢 سهل', q:'ما هي الكلمة التي نستخدمها لتنفيذ كود البديل عندما يكون شرط if خاطئاً؟', opts:['then', 'else', 'stop'], ltr:true, ans:1 },
-  { type:'mcq', lvl:'easy', lvlTxt:'🟢 سهل', q:'ما ناتج تنفيذ الكود التالي؟', code:'let x = 10;\nif (x > 20) {\n  console.log("أكبر");\n} else {\n  console.log("أصغر");\n}', opts:['أكبر', 'أصغر', 'لن يطبع شيء'], ltr:false, ans:1 },
-  { type:'mcq', lvl:'easy', lvlTxt:'🟢 سهل', q:'ما وظيفة كلمة break داخل قاعدة switch؟', opts:['تعيد الكود من البداية', 'توقف التنفيذ وتخرج من switch', 'تحذف المتغير'], ltr:false, ans:1 },
-  { type:'mcq', lvl:'med', lvlTxt:'🟡 متوسط', q:'ما ناتج تنفيذ الشرط المختصر التالي؟', code:'let age = 15;\nconsole.log(age >= 18 ? "مسموح" : "ممنوع");', opts:['مسموح', 'ممنوع', 'true'], ltr:false, ans:1 },
-  { type:'mcq', lvl:'med', lvlTxt:'🟡 متوسط', q:'ما الكلمة التي تعمل مثل else داخل قاعدة switch؟', opts:['case 0:', 'else:', 'default:'], ltr:true, ans:2 },
-  { type:'code', lvl:'med', lvlTxt:'🟡 متوسط (عملي)', q:'عرّف متغير num = 10 واكتب شرط if (num === 10) يطبع كلمة "صح" بالـ console.log:', check:(c,l)=> c.includes('if') && l.some(x=>x.trim()==='صح') },
-  { type:'mcq', lvl:'med', lvlTxt:'🟡 متوسط', q:'ما النتيجة التي ستظهر على الشاشة؟', code:'let score = 60;\nif (score >= 90) {\n  console.log("A");\n} else if (score >= 50) {\n  console.log("B");\n} else {\n  console.log("C");\n}', opts:['A', 'B', 'C'], ltr:true, ans:1 },
-  { type:'mcq', lvl:'hard', lvlTxt:'🔴 صعب', q:'ماذا سيطبع الكود التالي إذا نسينا كتابة break؟', code:'let n = 1;\nswitch (n) {\n  case 1: console.log("1");\n  case 2: console.log("2"); break;\n}', opts:['1 فقط', '1 ثم 2', '2 فقط'], ltr:false, ans:1 },
-  { type:'mcq', lvl:'hard', lvlTxt:'🔴 صعب', q:'ما ناتج الشروط المتداخلة التالية؟', code:'let a = 10, b = 5;\nif (a > 5) {\n  if (b > 10) {\n    console.log("نعم");\n  } else {\n    console.log("لا");\n  }\n}', opts:['نعم', 'لا', 'لن يطبع شيء'], ltr:false, ans:1 },
-  { type:'code', lvl:'hard', lvlTxt:'🔴 صعب (عملي)', q:'استخدم الشرط المختصر (? :) لطباعة "ناجح" إذا كانت 80 >= 50 وإلا "راسب":', check:(c,l)=> c.includes('?') && c.includes(':') && l.some(x=>x.trim()==='ناجح') }
-];
+let helpOn = false;
+const sol = 'let day = 1;\nswitch (day) {\n  case 1:\n    console.log("السبت");\n    break;\n  default:\n    console.log("يوم آخر");\n}';
 
-let cur = 0, score = 0;
-
-function render(){
-  const st = document.getElementById('stage');
-  if(cur >= questions.length){ showResult(); return; }
-
-  const item = questions[cur];
-  document.getElementById('cnt').textContent = `سؤال ${cur + 1} / ${questions.length}`;
-  document.getElementById('bar').style.width = `${((cur + 1) / questions.length) * 100}%`;
-
-  let html = `<div class="card">
-    <span class="lvl ${item.lvl}">${item.lvlTxt}</span>
-    <div class="q-txt">${item.q}</div>
-    ${item.code ? `<div class="code-blk">${item.code}</div>` : ''}`;
-
-  if(item.type === 'mcq'){
-    item.opts.forEach((op, idx) => {
-      html += `<button class="opt ${item.ltr ? 'ltr' : ''}" onclick="answerMcq(${idx})">${op}</button>`;
-    });
-  } else {
-    html += `<textarea id="codeInp" placeholder="// اكتب الكود هنا..."></textarea>
-             <button class="btn-next" onclick="answerCode()">تأكيد الإجابة والانتقال ⬅️</button>`;
-  }
-  html += `</div>`;
-  st.innerHTML = html;
+function sw(t){
+  ['rule','egy','code'].forEach(x=>{
+    document.getElementById('v-'+x).className='view'+(x===t?' active':'');
+    document.getElementById('b-'+x).className='t-btn'+(x===t?' active':'');
+  });
 }
 
-function answerMcq(idx){
-  if(idx === questions[cur].ans) score++;
-  cur++;
-  render();
+function toggleHelp(){
+  const ed = document.getElementById('editor'), btn = document.getElementById('helpBtn');
+  helpOn = !helpOn;
+  ed.value = helpOn ? sol : '';
+  btn.textContent = helpOn ? '🙈 إلغاء المساعدة' : '💡 مساعدة';
 }
 
-function answerCode(){
-  const c = document.getElementById('codeInp').value.trim();
+function explainError(c){
+  if(!c.includes(':')) return '⚠️ متنساش تحط نقطتين : بعد case 1 و بعد default.';
+  if((c.match(/\{/g)||[]).length !== (c.match(/\}/g)||[]).length) return '⚠️ راجع الأقواس المعقوفة { } بتاعة switch.';
+  return '⚠️ في غلطة بسيطة، راجع كتابة switch و case و break.';
+}
+
+function check(){
+  const c = document.getElementById('editor').value.trim();
+  const o = document.getElementById('out'), m = document.getElementById('msg'), n = document.getElementById('nxt');
+
+  if(!c){m.className='alert err';m.textContent='⚠️ المربع فاضي! اكتب الكود الأول.';return;}
+  if(helpOn){m.className='alert err';m.textContent='💡 دوس "إلغاء المساعدة" واكتب الكود بإيدك عشان يتحسبلك!';return;}
+
   let l = [];
   try{
     new Function('console', c)({log:(...a)=>l.push(a.join(' '))});
-    if(questions[cur].check(c, l)) score++;
-  }catch(e){}
-  cur++;
-  render();
-}
-
-function showResult(){
-  document.getElementById('cnt').textContent = 'النتيجة النهائية';
-  let exams = JSON.parse(localStorage.getItem('js_exam_scores') || '{}');
-  if(typeof exams !== 'object' || exams === null) exams = {};
-  exams.exam3 = score;
-  localStorage.setItem('js_exam_scores', JSON.stringify(exams));
-
-  let color, title, sub, btnHtml;
-  if(score <= 4){
-    color = '#ef4444';
-    title = '⚠️ أداءك سيئ ويستحسن تعيد الامتحان!';
-    sub = 'محتاج تراجع دروس المرحلة التالتة تاني، بس لو حابب تكمل عادي تقدر تدوس تحت.';
-    btnHtml = `<a href="lesson19.html" class="action-btn" style="background:#10b981;color:#052e16">كمل للمرحلة الرابعة (الدرس 19) ⬅️</a>
-               <button class="action-btn" style="background:#ef4444;color:#fff" onclick="location.reload()">🔄 إعادة الامتحان لتحسين الدرجة</button>`;
-  } else if(score <= 7){
-    color = '#fbbf24';
-    title = '👍 مقبول شوية.. بس تقدر تجيب أعلى!';
-    sub = 'مستواك كويس وعدّيت، تقدر تكمل للمرحلة الرابعة أو تعيد الامتحان عشان تقفّل الدرجة.';
-    btnHtml = `<a href="lesson19.html" class="action-btn" style="background:#10b981;color:#052e16">كمل للمرحلة الرابعة (الدرس 19) ⬅️</a>
-               <button class="action-btn" style="background:#1e293b;color:#fbbf24" onclick="location.reload()">🔄 إعادة لتحسين الدرجة</button>`;
-  } else {
-    color = '#10b981';
-    title = '🔥 عالمي وهتبقى مطور شاطر جداً!';
-    sub = 'إجاباتك ممتازة وفاهم الشروط واتخاذ القرارات صح 100%. جاهز للمرحلة الرابعة!';
-    btnHtml = `<a href="lesson19.html" class="action-btn" style="background:#10b981;color:#052e16">ابدأ المرحلة الرابعة (الدرس 19) ⬅️</a>`;
+    o.textContent = l.join('\n') || '(تم التشغيل بدون طباعة)';
+    if(!c.includes('switch') || !c.includes('case')){
+      m.className='alert err';m.textContent='❌ لازم تستخدم قاعدة switch و case.';
+    } else if(!c.includes('break')){
+      m.className='alert err';m.textContent='❌ متنساش تكتب break; بعد أمر الطباعة جوه case 1.';
+    } else if(l.length === 1 && l[0].trim() === 'السبت'){
+      m.className='alert ok';m.textContent='🎉 بطل! خلصت المرحلة الثالثة كلها واتفتحلك امتحان المرحلة الثالثة.';
+      n.style.display='block';
+      let d=JSON.parse(localStorage.getItem('js_completed_lessons')||'[]');
+      if(!d.includes(18)){d.push(18);localStorage.setItem('js_completed_lessons',JSON.stringify(d));}
+    } else {
+      m.className='alert err';m.textContent='❌ اتأكد إن day = 1 وإن النتيجة بتطبع "السبت" بس.';
+    }
+  }catch(e){
+    o.textContent = '❌ خطأ في الكود';
+    m.className='alert err';
+    m.textContent = explainError(c);
   }
-
-  document.getElementById('stage').innerHTML = `
-    <div class="card res-card">
-      <div class="score-circle" style="border-color:${color};color:${color}">${score} / 10</div>
-      <div class="msg-title" style="color:${color}">${title}</div>
-      <div class="msg-sub">${sub}</div>
-      ${btnHtml}
-      <div class="saved-note">💾 تم حفظ نتيجتك (${score} من 10) في سجل الامتحان</div>
-    </div>`;
 }
 
-render();
+function clr(){
+  helpOn = false;
+  document.getElementById('helpBtn').textContent = '💡 مساعدة';
+  document.getElementById('editor').value='';
+  document.getElementById('out').textContent='شاشة المخرجات...';
+  document.getElementById('msg').className='alert';
+}
 </script>
 </body>
 </html>
