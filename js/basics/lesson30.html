@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الدرس 30: المشروع الختامي | علمني شكراً</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#090d16;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;padding-bottom:85px}
+header{background:rgba(17,24,39,0.95);border-bottom:1px solid #1e293b;padding:12px 16px;position:sticky;top:0;z-index:50}
+.top-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.badge{background:rgba(251,191,36,0.18);color:#fbbf24;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:800}
+.l-name{font-size:13px;color:#94a3b8;font-weight:bold}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:#090d16;padding:4px;border-radius:12px;border:1px solid #1e293b}
+.t-btn{padding:9px 4px;border:none;border-radius:9px;background:transparent;color:#94a3b8;font-weight:800;font-size:12px;cursor:pointer}
+.t-btn.active{background:#1e293b;color:#fff}
+main{max-width:500px;margin:auto;padding:18px 16px}
+.view{display:none}.view.active{display:block}
+.card{background:#111827;border:1.5px solid #1e293b;border-radius:18px;padding:18px;margin-bottom:14px}
+h1{font-size:18px;font-weight:800;margin-bottom:10px;color:#fff}
+h3{font-size:14px;color:#fbbf24;margin:12px 0 6px}
+p{font-size:14px;color:#cbd5e1;line-height:1.65;margin-bottom:10px}
+.code-ex{background:#060910;border:1px solid #1e293b;border-radius:12px;padding:13px;font-family:monospace;font-size:13px;color:#38bdf8;direction:ltr;text-align:left;margin:8px 0;line-height:1.6}
+.res-tag{display:inline-block;background:rgba(16,185,129,0.12);color:#34d399;font-size:12px;padding:3px 10px;border-radius:6px;font-family:monospace;margin-bottom:8px}
+.rule{background:rgba(251,191,36,0.08);border-right:3px solid #fbbf24;padding:10px 12px;border-radius:8px;font-size:13px;color:#fde68a;line-height:1.7}
+.go-btn{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.task-box{background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);border-radius:14px;padding:14px;margin-bottom:12px}
+.task-box h2{font-size:14px;color:#38bdf8;margin-bottom:4px}
+.task-box p{font-size:13px;margin:0;color:#e2e8f0}
+textarea{width:100%;height:190px;background:#060910;color:#4ade80;border:1.5px solid #334155;border-radius:14px;padding:14px;font-family:monospace;font-size:14px;direction:ltr;text-align:left;outline:none;resize:none}
+textarea:focus{border-color:#10b981}
+.actions{display:flex;gap:8px;margin-top:10px}
+.btn-run{flex:2;padding:13px;border:none;border-radius:12px;background:#10b981;color:#052e16;font-weight:800;font-size:14px;cursor:pointer}
+.btn-help{flex:1.2;padding:13px 8px;border:1px solid rgba(251,191,36,0.4);border-radius:12px;background:rgba(251,191,36,0.12);color:#fbbf24;font-weight:800;font-size:12px;cursor:pointer}
+.btn-clr{padding:13px 12px;border:none;border-radius:12px;background:#1e293b;color:#94a3b8;font-weight:bold;font-size:12px;cursor:pointer}
+.console{background:#060910;border:1px solid #1e293b;border-radius:12px;padding:12px;margin-top:12px;font-family:monospace;font-size:13px;direction:ltr;text-align:left;min-height:48px;color:#e2e8f0;white-space:pre-wrap}
+.alert{margin-top:10px;padding:12px;border-radius:12px;font-size:13px;font-weight:bold;display:none;line-height:1.6}
+.alert.ok{background:rgba(16,185,129,0.15);color:#34d399;border:1px solid #10b981;display:block}
+.alert.err{background:rgba(239,68,68,0.15);color:#f87171;border:1px solid #ef4444;display:block}
+.next-lesson{display:none;margin-top:12px;text-align:center;background:linear-gradient(135deg,#f59e0b,#d97706);color:#090d16;text-decoration:none;padding:15px;border-radius:12px;font-weight:900;font-size:15px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111827;border-top:1px solid #1e293b;display:flex;padding:8px 0 10px;z-index:99}
+nav a{flex:1;text-align:center;text-decoration:none;color:#94a3b8;font-size:12px;font-weight:bold;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav a span{font-size:24px;line-height:1}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top-row">
+    <span class="badge">🏆 الدرس 30 / 30</span>
+    <span class="l-name">المشروع الختامي</span>
+  </div>
+  <div class="tabs">
+    <button class="t-btn active" id="b-rule" onclick="sw('rule')">📖 الفكرة</button>
+    <button class="t-btn" id="b-egy" onclick="sw('egy')">🇪🇬 الخطوات</button>
+    <button class="t-btn" id="b-code" onclick="sw('code')">💻 التنفيذ</button>
+  </div>
+</header>
+
+<main>
+  <div class="view active" id="v-rule">
+    <div class="card">
+      <h1>نظام حساب الخصم في المتجر 🛒</h1>
+      <p>مبروك وصولك لآخر درس في أساسيات الجافا سكريبت! في المشروع ده هنجمع أهم حاجات اتعلمناها (<b>الدوال + الشروط + العمليات الحسابية</b>) في برنامج حقيقي:</p>
+      <div class="code-ex">function calcTotal(price) {<br>  if (price >= 500) {<br>    return price - 50; // خصم 50 جنيه<br>  }<br>  return price;<br>}</div>
+      <div class="rule">
+        📌 <b>فكرة المشروع:</b><br>
+        أي متجر إلكتروني بيعمل نظام ذكي: لو فاتورة العميل وصلت رقم معين، ياخد خصم تلقائي؛ ولو أقل، يدفع السعر الأصلي!
+      </div>
+    </div>
+    <button class="go-btn" onclick="sw('egy')">شوف خطوات الحل ⬅️</button>
+  </div>
+
+  <div class="view" id="v-egy">
+    <div class="card">
+      <h1>إزاي هنبني المشروع خطوة بخطوة؟</h1>
+      <p>هنعمل دالة ذكية بتستلم سعر الطلبية وتقرر هل العميل يستحق خصم ولا لأ:</p>
+
+      <h3>1️⃣ لو السعر أكبر من أو يساوي 200:</h3>
+      <p>نخصم منه <b>20</b> جنيه ونرجع السعر الجديد بـ <b>return price - 20;</b></p>
+
+      <h3>2️⃣ غير كده (else):</h3>
+      <p>نرجع السعر زي ما هو <b>return price;</b></p>
+      <div class="code-ex">function checkout(price) {<br>  if (price >= 200) {<br>    return price - 20;<br>  } else {<br>    return price;<br>  }<br>}<br>console.log(checkout(250));</div>
+      <span class="res-tag">النتيجة: 230 (اتخصم 20 جنيه!)</span>
+    </div>
+    <button class="go-btn" onclick="sw('code')">يلا نفذ مشروعك الختامي 🚀</button>
+  </div>
+
+  <div class="view" id="v-code">
+    <div class="task-box">
+      <h2>🎯 المطلوب في المشروع الختامي:</h2>
+      <p>اعمل دالة اسمها <b>getFinal</b> بتاخد <b>(price)</b>: لو <b>price &gt;= 100</b> ترجع <b>return price - 10;</b> و <b>else</b> ترجع <b>return price;</b>، وبعدين اطبع <b>getFinal(150)</b> بالـ <b>console.log</b>.</p>
+    </div>
+
+    <textarea id="editor" placeholder="// اكتب كود مشروعك هنا..."></textarea>
+
+    <div class="actions">
+      <button class="btn-run" onclick="check()">▶ تشغيل</button>
+      <button class="btn-help" id="helpBtn" onclick="toggleHelp()">💡 مساعدة</button>
+      <button class="btn-clr" onclick="clr()">مسح</button>
+    </div>
+
+    <div class="console" id="out">شاشة المخرجات...</div>
+    <div class="alert" id="msg"></div>
+    <a href="exam5.html" class="next-lesson" id="nxt">🏆 ابدأ الامتحان النهائي للكورس ⬅️</a>
+  </div>
+</main>
+
+<nav>
+  <a href="roadmap.html"><span>📚</span>الفهرس</a>
+  <a href="lessons.html"><span>🔙</span>رجوع</a>
+</nav>
+
+<script>
+let helpOn = false;
+const sol = 'function getFinal(price) {\n  if (price >= 100) {\n    return price - 10;\n  } else {\n    return price;\n  }\n}\nconsole.log(getFinal(150));';
+
+function sw(t){
+  ['rule','egy','code'].forEach(x=>{
+    document.getElementById('v-'+x).className='view'+(x===t?' active':'');
+    document.getElementById('b-'+x).className='t-btn'+(x===t?' active':'');
+  });
+}
+
+function toggleHelp(){
+  const ed = document.getElementById('editor'), btn = document.getElementById('helpBtn');
+  helpOn = !helpOn;
+  ed.value = helpOn ? sol : '';
+  btn.textContent = helpOn ? '🙈 إلغاء المساعدة' : '💡 مساعدة';
+}
+
+function explainError(c){
+  if((c.match(/\{/g)||[]).length !== (c.match(/\}/g)||[]).length) return '⚠️ راجع الأقواس المعقوفة { } بتاعة الدالة و if و else.';
+  return '⚠️ راجع كتابة دالة getFinal(price) واستدعائها بـ console.log(getFinal(150));';
+}
+
+function check(){
+  const c = document.getElementById('editor').value.trim();
+  const o = document.getElementById('out'), m = document.getElementById('msg'), n = document.getElementById('nxt');
+
+  if(!c){m.className='alert err';m.textContent='⚠️ المربع فاضي! اكتب الكود الأول.';return;}
+  if(helpOn){m.className='alert err';m.textContent='💡 دوس "إلغاء المساعدة" واكتب الكود بإيدك عشان يتحسبلك!';return;}
+
+  let l = [];
+  try{
+    new Function('console', c)({log:(...a)=>l.push(a.join(' '))});
+    o.textContent = l.join('\n') || '(تم التشغيل بدون طباعة)';
+    if(!c.includes('function') || !c.includes('if') || !c.includes('return')){
+      m.className='alert err';m.textContent='❌ المشروع لازم يجمع بين function و if و return.';
+    } else if(l.some(x => x.trim() === '140')){
+      m.className='alert ok';m.textContent='🏆 ألف مبروك يا بطل! خلصت الـ 30 درس بنجاح واتفتحلك الامتحان النهائي للكورس!';
+      n.style.display='block';
+      let d=JSON.parse(localStorage.getItem('js_completed_lessons')||'[]');
+      if(!d.includes(30)){d.push(30);localStorage.setItem('js_completed_lessons',JSON.stringify(d));}
+    } else {
+      m.className='alert err';m.textContent='❌ الناتج لازم يطلع 140 (150 ناقص خصم 10 جنيه).';
+    }
+  }catch(e){
+    o.textContent = '❌ خطأ في الكود';
+    m.className='alert err';
+    m.textContent = explainError(c);
+  }
+}
+
+function clr(){
+  helpOn = false;
+  document.getElementById('helpBtn').textContent = '💡 مساعدة';
+  document.getElementById('editor').value='';
+  document.getElementById('out').textContent='شاشة المخرجات...';
+  document.getElementById('msg').className='alert';
+}
+</script>
+</body>
+</html>
