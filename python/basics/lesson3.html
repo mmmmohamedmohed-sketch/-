@@ -138,33 +138,6 @@ function explainError(c){
   return '⚠️ راجع كتابة active = True وبعدها print(active)';
 }
 
-function runPy(code){
-  const lines = code.split('\n').map(x=>x.trim()).filter(x=>x && !x.startsWith('#'));
-  let vars = {}, out = [];
-  for(let line of lines){
-    const assign = line.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\s*=\s*(.+)$/);
-    if(assign){
-      let varName = assign[1];
-      let val = assign[2].trim();
-      if(val === 'True' || val === 'False') vars[varName] = val;
-      else if((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) vars[varName] = val.slice(1,-1);
-      else if(!isNaN(Number(val))) vars[varName] = Number(val);
-      else throw new Error('NameError');
-      continue;
-    }
-    const pr = line.match(/^print\((.*)\)$/);
-    if(pr){
-      let arg = pr[1].trim();
-      if(arg in vars) out.push(String(vars[arg]));
-      else if(arg === 'True' || arg === 'False') out.push(arg);
-      else throw new Error('NameError');
-      continue;
-    }
-    throw new Error('SyntaxError');
-  }
-  return out;
-}
-
 function check(){
   const c = document.getElementById('editor').value.trim();
   const o = document.getElementById('out'), m = document.getElementById('msg'), n = document.getElementById('nxt');
@@ -172,8 +145,11 @@ function check(){
   if(!c){m.className='alert err';m.textContent='⚠️ المربع فاضي! اكتب الكود الأول.';return;}
   if(helpOn){m.className='alert err';m.textContent='💡 دوس "إلغاء المساعدة" واكتب الكود بإيدك عشان يتحسبلك!';return;}
 
+  let l = [];
   try{
-    const l = runPy(c);
+    if(/\btrue\b|\bfalse\b/.test(c)) throw new Error();
+    const jsCode = c.replace(/\bprint\s*\(/g, 'console.log(').replace(/\bTrue\b/g, 'true').replace(/\bFalse\b/g, 'false');
+    new Function('console', jsCode)({log:(...a)=>l.push(a.map(v=>v===true?'True':(v===false?'False':v)).join(' '))});
     o.textContent = l.join('\n') || '(تم التشغيل بدون طباعة)';
     if(!c.includes('active')){
       m.className='alert err';m.textContent='❌ اتأكد إنك سميت المتغير active.';
@@ -192,3 +168,13 @@ function check(){
   }
 }
 
+function clr(){
+  helpOn = false;
+  document.getElementById('helpBtn').textContent = '💡 مساعدة';
+  document.getElementById('editor').value='';
+  document.getElementById('out').textContent='شاشة المخرجات...';
+  document.getElementById('msg').className='alert';
+}
+</script>
+</body>
+</html>
