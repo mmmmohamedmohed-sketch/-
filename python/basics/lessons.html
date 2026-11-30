@@ -11,10 +11,10 @@ header{background:rgba(17,24,39,0.95);border-bottom:1px solid #1e293b;padding:14
 .title{font-size:17px;font-weight:800;color:#10b981}
 main{max-width:500px;margin:auto;padding:18px 16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.box{background:#111827;border:1.5px solid #1e293b;border-radius:18px;padding:20px 12px;text-align:center;text-decoration:none;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:135px;position:relative}
+.box{background:#111827;border:1.5px solid #1e293b;border-radius:18px;padding:20px 12px;text-align:center;text-decoration:none;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:135px;position:relative;transition:0.2s}
 .box.open{border-color:#38bdf8;background:linear-gradient(160deg,#131c31 0%,#111827 85%)}
 .box.done{border-color:#10b981;background:linear-gradient(160deg,#064e3b 0%,#111827 85%)}
-.box.locked{opacity:0.48}
+.box.locked{opacity:0.48;cursor:not-allowed}
 .box.exam{grid-column:span 2;min-height:85px;flex-direction:row;justify-content:space-between;padding:16px 20px;border-color:rgba(245,158,11,0.4);background:rgba(245,158,11,0.08)}
 .box.exam.locked{border-color:#1e293b;background:#111827}
 .corner{position:absolute;top:10px;left:10px;font-size:15px}
@@ -44,51 +44,52 @@ nav a span{font-size:25px;line-height:1}
 </nav>
 
 <script>
-var titles = [
+const titles = [
   "الطباعة print", "المتغيرات", "أنواع البيانات",
   "دمج النصوص f-string", "أدوات النصوص", "أدوات الأرقام round",
   "العمليات الحسابية", "الزيادة والنقصان", "تحويل البيانات",
   "أدوات المقارنة", "المساواة == و !=", "البوابات المنطقية",
   "قاعدة لو (if)", "قاعدة (else)", "تعدد الاحتمالات elif",
-  "الشروط المتداخلة", "الشرط المختصر", "تطبيق نظام التقييم",
-  "القوائم Lists", "تعديل القوائم", "حذف وترتيب القوائم",
-  "المجموعات Tuples & Sets", "التكرار for و range", "التكرار while",
-  "الدوال def", "المعاملات Parameters", "إرجاع القيم return",
-  "القواميس Dictionaries", "التعديل على القواميس", "المشروع الختامي"
+  "الشروط المتداخلة", "الشرط المختصر", "قاعدة match",
+  "مقدمة التكرار", "حلقة for و range", "تطبيقات على for",
+  "حلقة while", "العد التنازلي والمجموع", "break و continue",
+  "الدوال def", "إرسال بيانات للدالة", "إرجاع نتيجة return",
+  "نطاق المتغيرات", "الدوال المختصرة Lambda", "المشروع الختامي"
 ];
 
-var done = JSON.parse(localStorage.getItem('py_completed_lessons') || '[]');
-var grid = document.getElementById('grid');
-var html = '';
+const done = JSON.parse(localStorage.getItem('py_completed_lessons') || '[]');
+const grid = document.getElementById('grid');
 
-for (var i = 0; i < titles.length; i++) {
-  var id = i + 1;
-  var isDone = done.indexOf(id) !== -1;
-  var isOpen = (id === 1) || (done.indexOf(id - 1) !== -1);
-  var cls = isDone ? 'done' : (isOpen ? 'open' : 'locked');
-  var icon = isDone ? '✅' : (isOpen ? '🔓' : '🔒');
-  var href = isOpen ? ('lesson' + id + '.html') : ('javascript:alert("خلص الدرس رقم ' + (id - 1) + ' الأول!")');
+titles.forEach((t, idx) => {
+  const id = idx + 1;
+  const isDone = done.includes(id);
+  const isOpen = id === 1 || done.includes(id - 1);
+  const cls = isDone ? 'done' : (isOpen ? 'open' : 'locked');
+  const icon = isDone ? '✅' : (isOpen ? '🔓' : '🔒');
 
-  html += '<a href=\'' + href + '\' class="box ' + cls + '">' +
-    '<span class="corner">' + icon + '</span>' +
-    '<div class="num">' + id + '</div>' +
-    '<div class="lbl">' + titles[i] + '</div>' +
-  '</a>';
+  grid.innerHTML += `
+    <a href="${isOpen ? 'lesson' + id + '.html' : 'javascript:void(0)'}"
+       onclick="${isOpen ? '' : `alert('🔒 خلص الدرس رقم ${id - 1} الأول عشان تفتح الدرس ده!')`}"
+       class="box ${cls}">
+      <span class="corner">${icon}</span>
+      <div class="num">${id}</div>
+      <div class="lbl">${t}</div>
+    </a>
+  `;
 
   if (id % 6 === 0) {
-    var exNum = id / 6;
-    var exOpen = done.indexOf(id) !== -1;
-    var exHref = exOpen ? ('exam' + exNum + '.html') : ('javascript:alert("خلص الدرس رقم ' + id + ' الأول!")');
-    var exTitle = exNum === 5 ? '🏆 الامتحان النهائي للكورس' : '📝 امتحان المرحلة ' + exNum;
-
-    html += '<a href=\'' + exHref + '\' class="box exam ' + (exOpen ? '' : 'locked') + '">' +
-      '<div class="lbl">' + exTitle + '</div>' +
-      '<span class="corner">' + (exOpen ? 'ابدأ ⬅️' : '🔒') + '</span>' +
-    '</a>';
+    const exNum = id / 6;
+    const exOpen = done.includes(id);
+    grid.innerHTML += `
+      <a href="${exOpen ? 'exam' + exNum + '.html' : 'javascript:void(0)'}"
+         onclick="${exOpen ? '' : `alert('🔒 خلص الدرس رقم ${id} الأول عشان تفتح الامتحان!')`}"
+         class="box exam ${exOpen ? '' : 'locked'}">
+        <div class="lbl">${exNum === 5 ? '🏆 الامتحان النهائي للكورس' : '📝 امتحان المرحلة ' + exNum}</div>
+        <span class="corner">${exOpen ? 'ابدأ ⬅️' : '🔒'}</span>
+      </a>
+    `;
   }
-}
-
-grid.innerHTML = html;
+});
 </script>
 </body>
 </html>
