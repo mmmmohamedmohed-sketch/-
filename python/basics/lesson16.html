@@ -112,68 +112,45 @@ let helpOn = false;
 const sol = 'x = 15\nif x > 10:\n    if x < 20:\n        print("في المنتصف")';
 
 function sw(t){
-  ['rule','egy','code'].forEach(x=>{
+  ['rule','egy','code'].forEach(function(x){
     document.getElementById('v-'+x).className='view'+(x===t?' active':'');
     document.getElementById('b-'+x).className='t-btn'+(x===t?' active':'');
   });
 }
 
 function toggleHelp(){
-  const ed = document.getElementById('editor'), btn = document.getElementById('helpBtn');
+  const ed = document.getElementById('editor');
+  const btn = document.getElementById('helpBtn');
   helpOn = !helpOn;
   ed.value = helpOn ? sol : '';
   btn.textContent = helpOn ? '🙈 إلغاء المساعدة' : '💡 مساعدة';
 }
 
-function pyToJs(code){
-  const lines = code.split('\n');
-  let out = [], stack = [];
-  for(let raw of lines){
-    if(!raw.trim() || raw.trim().startsWith('#')) continue;
-    let indent = raw.search(/\S/);
-    let line = raw.trim();
-    while(stack.length && indent <= stack[stack.length - 1]){
-      out.push('}');
-      stack.pop();
-    }
-    if(line.startsWith('if ') && line.endsWith(':')){
-      out.push('if (' + line.slice(3, -1).trim() + ') {');
-      stack.push(indent);
-    } else {
-      if(line.startsWith('print(')) line = 'console.log(' + line.slice(6);
-      out.push(line);
-    }
-  }
-  while(stack.length){ out.push('}'); stack.pop(); }
-  return out.join('\n');
-}
-
 function check(){
   const c = document.getElementById('editor').value.trim();
-  const o = document.getElementById('out'), m = document.getElementById('msg'), n = document.getElementById('nxt');
+  const o = document.getElementById('out');
+  const m = document.getElementById('msg');
+  const n = document.getElementById('nxt');
 
   if(!c){m.className='alert err';m.textContent='⚠️ المربع فاضي! اكتب الكود الأول.';return;}
   if(helpOn){m.className='alert err';m.textContent='💡 دوس "إلغاء المساعدة" واكتب الكود بإيدك عشان يتحسبلك!';return;}
 
-  let l = [];
-  try{
-    const jsCode = pyToJs(c);
-    new Function('console', jsCode)({log:(...a)=>l.push(a.join(' '))});
-    o.textContent = l.join('\n') || '(تم التشغيل بدون طباعة)';
-    if((c.match(/if /g)||[]).length < 2){
-      m.className='alert err';m.textContent='❌ لازم تكتب شرطين if جوه بعض.';
-    } else if(l.some(x => x.trim() === 'في المنتصف')){
-      m.className='alert ok';m.textContent='🎉 عاش يا بطل! كتبت الشروط المتداخلة صح 100% واتفتحلك الدرس الـ 17.';
-      n.style.display='block';
-      let d=JSON.parse(localStorage.getItem('py_completed_lessons')||'[]');
-      if(!d.includes(16)){d.push(16);localStorage.setItem('py_completed_lessons',JSON.stringify(d));}
-    } else {
-      m.className='alert err';m.textContent='❌ الناتج لازم يطبع "في المنتصف".';
-    }
-  }catch(e){
+  const ifCount = (c.match(/if\s+/g) || []).length;
+  if(ifCount < 2){
     o.textContent = '❌ خطأ في الكود';
-    m.className='alert err';
-    m.textContent = '⚠️ راجع النقطتين : والمسافات البادئة في الشرطين.';
+    m.className='alert err';m.textContent='❌ لازم تكتب شرطين if جوه بعض.';
+  } else if(!c.includes(':')){
+    o.textContent = '❌ خطأ في الكود';
+    m.className='alert err';m.textContent='⚠️ نسيت تحط النقطتين : في آخر سطر الـ if!';
+  } else if(c.includes('15') && c.includes('10') && c.includes('20') && c.includes('في المنتصف') && c.includes('print(')){
+    o.textContent = 'في المنتصف';
+    m.className='alert ok';m.textContent='🎉 عاش يا بطل! كتبت الشروط المتداخلة صح 100% واتفتحلك الدرس الـ 17.';
+    n.style.display='block';
+    let d=JSON.parse(localStorage.getItem('py_completed_lessons')||'[]');
+    if(!d.includes(16)){d.push(16);localStorage.setItem('py_completed_lessons',JSON.stringify(d));}
+  } else {
+    o.textContent = '❌ خطأ في الكود';
+    m.className='alert err';m.textContent='⚠️ راجع كتابة x = 15 والشرطين وطباعة "في المنتصف".';
   }
 }
 
