@@ -147,24 +147,6 @@ function explainError(c){
   return '⚠️ في غلطة بسيطة في كتابة الكود، راجع الحروف والأقواس.';
 }
 
-function runPy(code){
-  const lines = code.split('\n').map(x=>x.trim()).filter(x=>x && !x.startsWith('#'));
-  let out = [];
-  for(let line of lines){
-    const m = line.match(/^print\((.*)\)$/);
-    if(!m) throw new Error('SyntaxError');
-    let arg = m[1].trim();
-    if((arg.startsWith('"') && arg.endsWith('"')) || (arg.startsWith("'") && arg.endsWith("'"))){
-      out.push(arg.slice(1, -1));
-    } else if(/^[\d\s\+\-\*\/\%\(\)\.]+$/.test(arg)){
-      out.push(String(Function('return (' + arg + ')')()));
-    } else {
-      throw new Error('NameError');
-    }
-  }
-  return out;
-}
-
 function check(){
   const c = document.getElementById('editor').value.trim();
   const o = document.getElementById('out'), m = document.getElementById('msg'), n = document.getElementById('nxt');
@@ -172,8 +154,21 @@ function check(){
   if(!c){m.className='alert err';m.textContent='⚠️ المربع فاضي! اكتب الكود الأول.';return;}
   if(helpOn){m.className='alert err';m.textContent='💡 دوس "إلغاء المساعدة" واكتب الكود بإيدك عشان يتحسبلك!';return;}
 
+  let l = [];
   try{
-    const l = runPy(c);
+    if(/Print|PRINT/.test(c)) throw new Error();
+    const lines = c.split('\n').map(x=>x.trim()).filter(x=>x && !x.startsWith('#'));
+    for(let line of lines){
+      if(!line.startsWith('print(') || !line.endsWith(')')) throw new Error();
+      let arg = line.slice(6, -1).trim();
+      if((arg.startsWith('"') && arg.endsWith('"')) || (arg.startsWith("'") && arg.endsWith("'"))){
+        l.push(arg.slice(1, -1));
+      } else if(/^[\d\s\+\-\*\/\%\(\)\.]+$/.test(arg)){
+        l.push(String(new Function('return (' + arg + ')')()));
+      } else {
+        throw new Error();
+      }
+    }
     o.textContent = l.join('\n') || '(تم التشغيل بدون طباعة)';
     if(l.some(x => x.trim() === 'مصر')){
       m.className='alert ok';m.textContent='🎉 عاش يا بطل! كتبت أول كود Python صح 100% واتفتحلك الدرس التاني.';
